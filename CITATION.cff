@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Se você usar o DCN Farmácia, por favor cite-o conforme abaixo."
+title: "DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017)"
+type: software
+authors:
+  - family-names: Bottacin
+    given-names: Wallace Entringer
+    affiliation: "Universidade Federal de Pernambuco, Departamento de Ciências Farmacêuticas"
+version: 1.0.0
+date-released: 2026-12-20
+license: GPL-3.0-or-later
+url: "https://wallacebottacin.github.io/dcn-farmacia/"
+repository-code: "https://github.com/wallacebottacin/dcn-farmacia"
+abstract: >-
+  Ferramenta web gratuita e de código aberto para Núcleos Docentes Estruturantes
+  adequarem o Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares
+  Nacionais (Resolução CNE/CES nº 6/2017). Verifica a distribuição da carga horária
+  nos eixos de formação, o mínimo de Ciências Farmacêuticas, o estágio curricular,
+  as atividades complementares e a cobertura de competências, e gera relatório para o NDE.
+keywords:
+  - Diretrizes Curriculares Nacionais
+  - Farmácia
+  - Projeto Pedagógico do Curso
+  - Núcleo Docente Estruturante
+  - currículo
+  - educação farmacêutica
+  - pharmacy education
+  - curriculum mapping

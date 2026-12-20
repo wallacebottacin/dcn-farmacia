@@ -1,0 +1,11 @@
+/* TEAM */
+Autor e mantenedor: Prof. Dr. Wallace Entringer Bottacin
+Instituição: Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco (UFPE)
+Local: Recife, Pernambuco, Brasil
+GitHub: https://github.com/wallacebottacin
+
+/* SITE */
+Idioma: português do Brasil
+Tecnologia: HTML5, CSS3, JavaScript (sem dependências externas)
+Fontes: Inter e Lora (SIL Open Font License)
+Licença: GPL-3.0-or-later com termo de atribuição

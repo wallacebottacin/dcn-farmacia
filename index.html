@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<!--
+  DCN Farmácia · adequação do PPC de Farmácia às DCN (Resolução CNE/CES nº 6/2017)
+  Copyright (C) 2025-2026 Wallace Entringer Bottacin (UFPE)
+
+  Este programa é software livre: você pode redistribuí-lo e/ou modificá-lo
+  sob os termos da GNU General Public License, versão 3 ou posterior, com o
+  termo adicional de atribuição descrito em NOTICE.md (seção 7(b) da GPLv3).
+  Código-fonte: https://github.com/wallacebottacin/dcn-farmacia
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCN Farmácia · adequação do PPC às Diretrizes Curriculares (Res. CNE/CES 6/2017)</title>
+<meta name="description" content="Ferramenta gratuita para o NDE adequar o PPC de Farmácia às DCN (Res. CNE/CES 6/2017): eixos, Ciências Farmacêuticas, estágio, competências e relatório.">
+<meta name="keywords" content="DCN Farmácia, diretrizes curriculares nacionais farmácia, Resolução CNE/CES 6/2017, PPC farmácia, projeto pedagógico do curso, NDE, matriz curricular, curso de farmácia, eixos de formação, cuidado em saúde, estágio farmácia, ciências farmacêuticas">
+<meta name="author" content="Wallace Entringer Bottacin">
+<meta name="application-name" content="DCN Farmácia">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#2a5472">
+<link rel="canonical" href="https://wallacebottacin.github.io/dcn-farmacia/">
+<link rel="alternate" hreflang="pt-BR" href="https://wallacebottacin.github.io/dcn-farmacia/">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
+<link rel="author" href="humans.txt">
+<!-- Open Graph / redes sociais -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="DCN Farmácia">
+<meta property="og:title" content="DCN Farmácia · seu PPC de Farmácia conforme as Diretrizes Curriculares">
+<meta property="og:description" content="Monte a matriz curricular e veja, em tempo real, a conformidade com a Resolução CNE/CES nº 6/2017. Gratuito, de código aberto e sem cadastro.">
+<meta property="og:url" content="https://wallacebottacin.github.io/dcn-farmacia/">
+<meta property="og:image" content="https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DCN Farmácia: painel de conformidade do PPC com as Diretrizes Curriculares Nacionais de Farmácia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DCN Farmácia · PPC de Farmácia conforme as DCN">
+<meta name="twitter:description" content="Ferramenta gratuita para o NDE adequar o PPC de Farmácia à Resolução CNE/CES nº 6/2017.">
+<meta name="twitter:image" content="https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png">
+<!-- Dados estruturados (schema.org) para buscadores e assistentes de IA -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":["SoftwareApplication","WebApplication"],
+      "@id":"https://wallacebottacin.github.io/dcn-farmacia/#app",
+      "name":"DCN Farmácia",
+      "alternateName":["DCN Farmácia: adequação do PPC às Diretrizes Curriculares Nacionais","Gestor PPC Farmácia"],
+      "description":"Ferramenta web gratuita e de código aberto para Núcleos Docentes Estruturantes (NDE) adequarem o Projeto Pedagógico do Curso (PPC) de Farmácia às Diretrizes Curriculares Nacionais instituídas pela Resolução CNE/CES nº 6/2017. Verifica a distribuição da carga horária nos eixos Cuidado em Saúde (50%), Tecnologia e Inovação em Saúde (40%) e Gestão em Saúde (10%), o mínimo de 50% em Ciências Farmacêuticas, o estágio de 20% com cenários 60/30/10, as atividades complementares de até 3%, a cobertura de competências e gera relatório para o NDE.",
+      "url":"https://wallacebottacin.github.io/dcn-farmacia/",
+      "applicationCategory":"EducationalApplication",
+      "applicationSubCategory":"Gestão curricular",
+      "operatingSystem":"Qualquer sistema com navegador moderno (Chrome, Edge, Firefox, Safari)",
+      "browserRequirements":"Requer JavaScript. Funciona offline após o primeiro acesso.",
+      "softwareVersion":"1.0.0",
+      "datePublished":"2026-12-20",
+      "inLanguage":"pt-BR",
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},
+      "license":"https://www.gnu.org/licenses/gpl-3.0.html",
+      "codeRepository":"https://github.com/wallacebottacin/dcn-farmacia",
+      "image":"https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png",
+      "screenshot":"https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png",
+      "featureList":["Matriz curricular por períodos e banco de eletivas","Classificação por eixos de formação (Art. 5º e Art. 7º, § 2º)","Indicador de Ciências Farmacêuticas (Art. 7º, § 3º)","Verificação do estágio: 20%, início até o 3º semestre e cenários 60/30/10 (Art. 8º)","Mapeamento de competências com níveis de Bloom","Grafo de pré-requisitos e trilhas formativas","Checklist documental da Resolução","Relatório para o NDE em PDF","Funciona offline, sem cadastro e sem envio de dados"],
+      "audience":{"@type":"EducationalAudience","educationalRole":"Núcleo Docente Estruturante, coordenações e docentes de cursos de Farmácia"},
+      "about":{"@id":"https://wallacebottacin.github.io/dcn-farmacia/#resolucao"},
+      "author":{"@id":"https://wallacebottacin.github.io/dcn-farmacia/#autor"},
+      "creator":{"@id":"https://wallacebottacin.github.io/dcn-farmacia/#autor"},
+      "sourceOrganization":{"@type":"CollegeOrUniversity","name":"Universidade Federal de Pernambuco","alternateName":"UFPE","url":"https://www.ufpe.br/"}
+    },
+    {
+      "@type":"Person",
+      "@id":"https://wallacebottacin.github.io/dcn-farmacia/#autor",
+      "name":"Wallace Entringer Bottacin",
+      "honorificPrefix":"Prof. Dr.",
+      "jobTitle":"Professor",
+      "affiliation":{"@type":"CollegeOrUniversity","name":"Universidade Federal de Pernambuco","department":"Departamento de Ciências Farmacêuticas"},
+      "url":"https://wallacebottacin.com.br/",
+      "sameAs":["https://github.com/wallacebottacin"]
+    },
+    {
+      "@type":"Legislation",
+      "@id":"https://wallacebottacin.github.io/dcn-farmacia/#resolucao",
+      "name":"Resolução CNE/CES nº 6, de 19 de outubro de 2017",
+      "alternateName":"Diretrizes Curriculares Nacionais do Curso de Graduação em Farmácia",
+      "legislationIdentifier":"Resolução CNE/CES nº 6/2017",
+      "legislationDate":"2017-10-19",
+      "legislationJurisdiction":"BR",
+      "legislationPassedBy":{"@type":"GovernmentOrganization","name":"Conselho Nacional de Educação, Câmara de Educação Superior"}
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://wallacebottacin.github.io/dcn-farmacia/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"O que é o DCN Farmácia?","acceptedAnswer":{"@type":"Answer","text":"É uma ferramenta web gratuita e de código aberto que ajuda o NDE a montar a matriz curricular do curso de Farmácia e a verificar, em tempo real, a conformidade do PPC com as Diretrizes Curriculares Nacionais da Resolução CNE/CES nº 6/2017."}},
+        {"@type":"Question","name":"Como é calculada a distribuição da carga horária nos eixos?","acceptedAnswer":{"@type":"Answer","text":"Pelo Art. 7º, § 2º, excetuados o estágio e as atividades complementares, a carga horária se distribui em 50% no eixo Cuidado em Saúde, 40% em Tecnologia e Inovação em Saúde e 10% em Gestão em Saúde. A ferramenta soma a carga horária das disciplinas de cada eixo e divide pela carga horária das disciplinas com eixo definido."}},
+        {"@type":"Question","name":"Qual é a carga horária mínima do estágio no curso de Farmácia?","acceptedAnswer":{"@type":"Answer","text":"O Art. 8º, § 3º, exige que os estágios correspondam a no mínimo 20% da carga horária total, distribuídos em 60% em fármacos, cosméticos, medicamentos e assistência farmacêutica, 30% em análises clínicas, genéticas e toxicológicas e alimentos, e 10% em especificidades institucionais e regionais. O estágio deve começar até o terceiro semestre."}},
+        {"@type":"Question","name":"Quanto do curso deve ser de Ciências Farmacêuticas?","acceptedAnswer":{"@type":"Answer","text":"O Art. 7º, § 3º, determina que os conteúdos de Ciências Farmacêuticas correspondam a no mínimo 50% da carga horária do curso, excluído o estágio curricular obrigatório."}},
+        {"@type":"Question","name":"Qual é o limite das atividades complementares?","acceptedAnswer":{"@type":"Answer","text":"Pelo Art. 10, § 2º, as atividades complementares devem corresponder a no máximo 3% da carga horária total do curso e ser validadas por Comissão de Docentes."}},
+        {"@type":"Question","name":"Meus dados ficam salvos onde?","acceptedAnswer":{"@type":"Answer","text":"No próprio navegador e nos arquivos que você baixar. A ferramenta não tem servidor nem cadastro e não envia dados pela internet."}},
+        {"@type":"Question","name":"Como compartilhar o PPC com os membros do NDE?","acceptedAnswer":{"@type":"Answer","text":"Baixe o arquivo do PPC (.json) pelo menu Arquivo e envie aos colegas. Eles abrem o mesmo arquivo em Arquivo, Abrir. Também é possível exportar uma planilha para o Excel e um relatório em PDF."}},
+        {"@type":"Question","name":"Como citar o DCN Farmácia?","acceptedAnswer":{"@type":"Answer","text":"BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/."}}
+      ]
+    },
+    {
+      "@type":"HowTo",
+      "@id":"https://wallacebottacin.github.io/dcn-farmacia/#como-usar",
+      "name":"Como adequar o PPC de Farmácia às DCN com o DCN Farmácia",
+      "inLanguage":"pt-BR",
+      "step":[
+        {"@type":"HowToStep","position":1,"name":"Configure o curso","text":"Informe a carga horária total, as metas de estágio, atividades complementares, extensão e eletivas."},
+        {"@type":"HowToStep","position":2,"name":"Monte a matriz","text":"Cadastre os períodos e as disciplinas, com tipo, eixo de formação e carga horária."},
+        {"@type":"HowToStep","position":3,"name":"Mapeie competências e áreas","text":"Marque as competências do Art. 5º com nível de Bloom e as áreas de conhecimento do Art. 6º."},
+        {"@type":"HowToStep","position":4,"name":"Verifique e gere o relatório","text":"Confira o Painel DCN, resolva as pendências e gere o relatório em PDF para o NDE."}
+      ]
+    }
+  ]
+}
+</script>
+<script>
+/* Identificação e créditos do programa (exibidos no rodapé, no "Sobre" e no relatório) */
+const APP={
+  nome:'DCN Farmácia',
+  versao:'1.0.0',
+  data:'2026-12-20',
+  url:'https://wallacebottacin.github.io/dcn-farmacia/',
+  repo:'https://github.com/wallacebottacin/dcn-farmacia',
+  descricao:'Ferramenta para adequação do Projeto Pedagógico do Curso (PPC) de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017): matriz curricular, eixos de formação, Ciências Farmacêuticas, estágio, competências, caminho formativo, trilhas, pendências, versões e relatório para o NDE.'
+};
+const CREDITS={
+  texto:'Desenvolvido por Prof. Dr. Wallace Entringer Bottacin · Departamento de Ciências Farmacêuticas · Universidade Federal de Pernambuco (UFPE).',
+  citacao:'BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.'
+};
+Object.freeze(APP);Object.freeze(CREDITS);
+</script>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lora-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<noscript><div class="nojs">O DCN Farmácia é executado no navegador e precisa de JavaScript ativado. O conteúdo explicativo abaixo continua disponível para leitura.</div></noscript>
+
+<!-- ══ PÁGINA INICIAL ═══════════════════════════════════════ -->
+<div id="startScreen" class="lp">
+  <header class="lp-nav">
+    <a class="lp-brand" href="./"><img src="assets/img/icon.svg" alt="" width="36" height="36">DCN Farmácia</a>
+    <nav class="lp-links" aria-label="Seções da página">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#guia">Guia da DCN</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="#citar">Como citar</a>
+      <a href="https://github.com/wallacebottacin/dcn-farmacia" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <section class="lp-hero" aria-labelledby="lpTitulo">
+      <div>
+        <span class="lp-kicker">Resolução CNE/CES nº 6/2017</span>
+        <h1 class="lp-h1" id="lpTitulo">Adeque o PPC de Farmácia às Diretrizes Curriculares Nacionais</h1>
+        <p class="lp-lead">O DCN Farmácia ajuda o Núcleo Docente Estruturante a montar a matriz curricular e mostra, enquanto você trabalha, se o curso cumpre a Resolução: eixos de formação, Ciências Farmacêuticas, estágio, atividades complementares e competências do egresso.</p>
+        <div class="lp-badges">
+          <span class="lp-badge">✓ Gratuito e de código aberto</span>
+          <span class="lp-badge">✓ Sem cadastro</span>
+          <span class="lp-badge">✓ Dados ficam no seu computador</span>
+          <span class="lp-badge">✓ Funciona offline</span>
+        </div>
+      </div>
+      <div class="lp-card">
+        <h2>Comece agora</h2>
+        <div class="start-btns">
+          <button class="start-btn primary" data-act="new" type="button">
+            <span class="start-btn-ico" aria-hidden="true">✦</span>
+            <span><strong>Criar um PPC em branco</strong><span>10 períodos e metas iniciais já conforme a DCN.</span></span>
+          </button>
+          <button class="start-btn" data-act="example" type="button">
+            <span class="start-btn-ico" aria-hidden="true">🔎</span>
+            <span><strong>Explorar um PPC de exemplo</strong><span>Curso fictício completo para conhecer a ferramenta.</span></span>
+          </button>
+          <button class="start-btn" data-act="open" type="button">
+            <span class="start-btn-ico" aria-hidden="true">📂</span>
+            <span><strong>Abrir um arquivo</strong><span>Arquivo do PPC (.json) ou CSV do antigo Gestor PPC.</span></span>
+          </button>
+          <button class="start-btn" data-act="continue" id="btnContinue" type="button" hidden>
+            <span class="start-btn-ico" aria-hidden="true">↺</span>
+            <span><strong>Continuar de onde parei</strong><span id="btnContinueInfo">Retoma o PPC salvo neste navegador.</span></span>
+          </button>
+        </div>
+        <p class="start-foot">Seu trabalho é salvo automaticamente neste navegador. Versão <span data-app-version>1.0.0</span>.</p>
+      </div>
+    </section>
+
+    <section class="lp-sec alt" aria-labelledby="recursosTit"><div class="lp-in">
+      <h2 class="lp-h2" id="recursosTit">O que a ferramenta verifica</h2>
+      <p class="lp-sub">Cada verificação cita o artigo da Resolução que a fundamenta, para que o NDE saiba exatamente o que ajustar e por quê.</p>
+      <div class="lp-grid g3">
+        <div class="lp-feat"><h3>⚖️ Eixos 50% / 40% / 10%</h3><p>Distribuição da carga horária entre Cuidado em Saúde, Tecnologia e Inovação em Saúde e Gestão em Saúde, com o cálculo de quantas horas faltam ou sobram (Art. 7º, § 2º).</p></div>
+        <div class="lp-feat"><h3>⚗️ Ciências Farmacêuticas</h3><p>Indicador do mínimo de 50% da carga horária, excluído o estágio, a partir dos conteúdos do Art. 6º, V, marcados em cada disciplina (Art. 7º, § 3º).</p></div>
+        <div class="lp-feat"><h3>🏥 Estágio curricular</h3><p>Mínimo de 20% da CH total, início até o 3º semestre e distribuição nos cenários de prática 60% / 30% / 10% (Art. 8º).</p></div>
+        <div class="lp-feat"><h3>🎯 Competências do egresso</h3><p>Mapa das competências dos três eixos (Art. 5º) por disciplina, com níveis de Bloom, mostrando competências órfãs e as que nunca chegam ao domínio.</p></div>
+        <div class="lp-feat"><h3>🌿 Caminho formativo</h3><p>Grafo interativo de pré-requisitos por período, com foco em uma competência, área de conhecimento ou trilha de eletivas.</p></div>
+        <div class="lp-feat"><h3>📄 Relatório para o NDE</h3><p>Relatório de adequação pronto para imprimir ou salvar em PDF, com matriz, indicadores, checklist documental e pendências.</p></div>
+      </div>
+    </div></section>
+
+    <section class="lp-sec" id="como-funciona" aria-labelledby="comoTit">
+      <h2 class="lp-h2" id="comoTit">Como funciona</h2>
+      <p class="lp-sub">Quatro passos, no ritmo das reuniões do NDE. Um guia interativo acompanha o primeiro uso.</p>
+      <div class="lp-steps">
+        <div class="lp-step"><h3>Configure o curso</h3><p>CH total, metas de estágio, atividades complementares, extensão e eletivas. Os valores iniciais já seguem a DCN.</p></div>
+        <div class="lp-step"><h3>Monte a matriz</h3><p>Períodos e disciplinas com tipo, eixo, carga horária teórica e prática, pré-requisitos, ementa e pendências.</p></div>
+        <div class="lp-step"><h3>Mapeie a formação</h3><p>Competências do Art. 5º com nível de Bloom e áreas de conhecimento do Art. 6º em cada disciplina.</p></div>
+        <div class="lp-step"><h3>Verifique e registre</h3><p>Painel de conformidade, versões datadas para as atas e relatório em PDF para o NDE e o Colegiado.</p></div>
+      </div>
+    </section>
+
+    <section class="lp-sec alt" id="guia" aria-labelledby="guiaTit"><div class="lp-in">
+      <h2 class="lp-h2" id="guiaTit">Guia da DCN de Farmácia</h2>
+      <p class="lp-sub">O que a Resolução CNE/CES nº 6/2017 exige do PPC, artigo por artigo, e como o DCN Farmácia trata cada exigência.</p>
+      <div class="guia" id="guiaDcn">
+        <h3>A quem a Resolução se aplica</h3>
+        <p>A Resolução CNE/CES nº 6, de 19 de outubro de 2017, institui as Diretrizes Curriculares Nacionais do Curso de Graduação em Farmácia. Elas valem para todos os cursos do país e orientam a organização, o desenvolvimento e a avaliação dos projetos pedagógicos (Arts. 1º e 2º). As instituições tiveram dois anos para implantá-las, e os cursos iniciados depois desse prazo se submetem integralmente a elas (Art. 21). A Resolução revogou a Resolução CNE/CES nº 2/2002 (Art. 22).</p>
+
+        <h3>Perfil do egresso</h3>
+        <p>O farmacêutico formado é um profissional da saúde com formação centrada nos fármacos, nos medicamentos e na assistência farmacêutica e, de forma integrada, em análises clínicas e toxicológicas, cosméticos e alimentos (Art. 3º). A formação deve ser humanista, crítica, reflexiva e generalista, articulada ao SUS, à tecnologia, à inovação e à tomada de decisão baseada em evidências (Art. 4º).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> o perfil do egresso é o ponto de chegada. Todas as verificações abaixo existem para mostrar se a matriz curricular, de fato, forma esse profissional.</p>
+
+        <h3>Os três eixos e as competências (Art. 5º)</h3>
+        <p>A formação se estrutura em três eixos: <strong>Cuidado em Saúde</strong>, <strong>Tecnologia e Inovação em Saúde</strong> e <strong>Gestão em Saúde</strong>. Para cada eixo, a Resolução descreve as competências esperadas: 17 incisos para o Cuidado (§ 2º), os produtos, processos e serviços da Tecnologia e Inovação (§ 4º) e as competências de Gestão, organizadas em identificar necessidades, elaborar planos e desenvolver pessoas (§ 6º).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> cada competência recebe um código (CS01 a CS17, TI01 a TI12, GS01 a GS12, com subcódigos quando o inciso reúne mais de uma competência). Na edição de cada disciplina você marca as competências do eixo dela e o nível esperado: N1 Conhecer, N2 Aplicar ou N3 Dominar (taxonomia de Bloom). O painel aponta competências órfãs, que nenhuma disciplina trabalha, e competências que não chegam ao N3 em nenhum momento do curso.</p>
+
+        <h3>Áreas de conhecimento (Art. 6º)</h3>
+        <p>A formação requer, além de pesquisa, gestão e empreendedorismo, cinco grandes áreas integradas: ciências humanas e sociais aplicadas (I), ciências exatas (II), ciências biológicas (III), ciências da saúde (IV) e ciências farmacêuticas (V), estas detalhadas em quinze alíneas, da assistência farmacêutica à gestão e ao empreendedorismo.</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> essas áreas aparecem como atividades-meio, com códigos AM (áreas de base) e CF (Ciências Farmacêuticas). Qualquer disciplina pode receber esses códigos, independentemente do eixo.</p>
+
+        <h3>Carga horária e sua distribuição (Art. 7º)</h3>
+        <p>O curso tem carga horária referencial de <strong>4.000 horas</strong> (§ 1º). Excetuados o estágio e as atividades complementares, a carga horária se distribui assim (§ 2º):</p>
+        <table><thead><tr><th>Eixo</th><th>Percentual</th></tr></thead><tbody><tr><td>Cuidado em Saúde</td><td>50%</td></tr><tr><td>Tecnologia e Inovação em Saúde</td><td>40%</td></tr><tr><td>Gestão em Saúde</td><td>10%</td></tr></tbody></table>
+        <p>Os conteúdos de Ciências Farmacêuticas devem corresponder a <strong>no mínimo 50%</strong> da carga horária do curso, excetuado o estágio (§ 3º).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> o percentual de cada eixo é a carga horária das disciplinas daquele eixo dividida pela soma das disciplinas com eixo definido, sem estágio, ACEx e atividades complementares. O painel também calcula quantas horas ajustar, levando em conta que acrescentar horas a um eixo aumenta a base. O indicador de Ciências Farmacêuticas soma as disciplinas que têm ao menos um código CF.</p>
+
+        <h3>Estágio curricular (Art. 8º)</h3>
+        <ul>
+          <li>Etapa obrigatória, regulamentada e institucionalizada, sob orientação docente, na IES ou fora dela por convênio (caput e § 1º);</li>
+          <li>Em complexidade crescente, distribuída ao longo do curso e iniciada <strong>no máximo no terceiro semestre</strong> (§ 2º);</li>
+          <li>Com <strong>no mínimo 20%</strong> da carga horária total, distribuída em 60% fármacos, cosméticos, medicamentos e assistência farmacêutica; 30% análises clínicas, genéticas e toxicológicas e alimentos; e 10% especificidades institucionais e regionais (§ 3º);</li>
+          <li>Em cenários do SUS nos diversos níveis de complexidade (§ 4º), com a <strong>Farmácia Universitária</strong> como cenário obrigatório para todos os estudantes (§ 5º);</li>
+          <li>Orientado por docente farmacêutico, com preceptor local, na proporção máxima de <strong>10 estudantes por preceptor</strong> (§ 6º).</li>
+        </ul>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> componentes do tipo Estágio recebem um cenário de prática. A ferramenta verifica o mínimo de 20%, o período de início e a distribuição 60/30/10. Os itens que dependem de convênios e regulamentos ficam no checklist documental do NDE.</p>
+
+        <h3>Trabalho de Conclusão de Curso (Art. 9º)</h3>
+        <p>O TCC é recomendável, sob orientação docente. Se o curso o adotar, precisa regulamentá-lo, com carga horária, formas de apresentação, orientação e coordenação.</p>
+
+        <h3>Atividades complementares (Art. 10)</h3>
+        <p>São requisito para a formação (monitoria, iniciação científica, extensão, eventos, estágios não obrigatórios) e devem ser regulamentadas, com no máximo <strong>3%</strong> da carga horária total, validadas por Comissão de Docentes designada pela coordenação.</p>
+
+        <h3>Organização pedagógica (Arts. 11 e 12)</h3>
+        <p>O projeto é centrado na aprendizagem do estudante, com o professor como facilitador. A Resolução pede metodologias ativas, interdisciplinaridade, avaliação permanente do curso em consonância com o Sinaes, diversificação dos cenários de ensino desde o início do curso e acessibilidade pedagógica e atitudinal (Art. 11). As atividades práticas integram o curso ao SUS, com relação máxima de <strong>10 estudantes por docente</strong> e ênfase na atenção básica (Art. 12, § 2º). A estrutura deve favorecer a flexibilização curricular sem perda dos conhecimentos essenciais (Art. 12, § 6º, IV).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> eletivas e optativas podem ficar em um banco, sem período fixo, e ser organizadas em trilhas formativas sugeridas. A carga horária mínima de eletivas é configurável.</p>
+
+        <h3>Coordenação, colegiado e corpo docente (Arts. 13 a 15)</h3>
+        <p>A coordenação cabe exclusivamente a docente do quadro permanente graduado em Farmácia (Art. 13). O curso deve ter Colegiado regulamentado (Art. 14). Os componentes específicos das ciências farmacêuticas são ministrados exclusivamente por docentes formados em Farmácia, com qualificação e capacitação permanentes (Art. 15).</p>
+
+        <h3>Integração, avaliação, tecnologias e infraestrutura (Arts. 16 a 20)</h3>
+        <p>A IES participa da integração ensino-serviço-comunidade e da educação permanente dos profissionais da rede (Art. 16). A avaliação dos estudantes se baseia em competências, habilidades, atitudes e conhecimentos (Art. 17). O curso atende às demandas sociais e às políticas institucionais do PDI (Art. 18), usa Tecnologias de Informação e Comunicação (Art. 19) e conta com infraestrutura adequada (Art. 20). É vedada a nomenclatura "Farmácia-Bioquímica" ou qualquer adjetivação de habilitação (Art. 21, § 3º).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> esses dispositivos dependem de documentos e práticas, e não da matriz. Eles aparecem no checklist documental do Painel DCN, que o NDE marca e que segue para o relatório.</p>
+
+        <h3>Norma complementar: curricularização da extensão</h3>
+        <p>A Resolução CNE/CES nº 7/2018 exige que as atividades de extensão componham no mínimo 10% da carga horária curricular. Ela não faz parte das DCN de Farmácia, mas vale para todos os cursos de graduação.</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> a extensão é cadastrada como componente do tipo ACEx e verificada como norma complementar.</p>
+        <p style="font-size:13px;color:var(--muted)">Este guia é um resumo para orientar o trabalho do NDE e não substitui a leitura do texto oficial da Resolução, publicado no Diário Oficial da União de 20 de outubro de 2017, Seção 1, p. 30.</p>
+      </div>
+    </div></section>
+
+    <section class="lp-sec" id="perguntas" aria-labelledby="faqTit">
+      <h2 class="lp-h2" id="faqTit">Perguntas frequentes</h2>
+      <div class="faq">
+        <details><summary>O DCN Farmácia é gratuito? Preciso me cadastrar?</summary><p>É gratuito, de código aberto e não exige cadastro. Basta abrir a página e começar.</p></details>
+        <details><summary>Onde ficam os dados do meu PPC?</summary><p>Apenas no seu navegador e nos arquivos que você baixar. A ferramenta não tem servidor, não usa rastreadores e não envia informações pela internet. Por isso, baixe o arquivo do PPC regularmente: ele é a cópia de segurança do seu trabalho.</p></details>
+        <details><summary>Como trabalhar em conjunto com o NDE?</summary><p>Use Arquivo › Baixar arquivo do PPC e envie o arquivo .json aos colegas, que o abrem em Arquivo › Abrir. Para reuniões, o relatório em PDF e a planilha para Excel ajudam a discutir a matriz. Registre uma nova versão datada a cada rodada de alterações para manter o histórico das deliberações.</p></details>
+        <details><summary>Como o percentual dos eixos é calculado?</summary><p>A carga horária das disciplinas de cada eixo é dividida pela soma da carga horária das disciplinas com eixo definido, sem estágio, ACEx e atividades complementares, como manda o Art. 7º, § 2º. Disciplinas sem eixo não entram no cálculo e aparecem sinalizadas no painel.</p></details>
+        <details><summary>E se a extensão estiver dentro das disciplinas?</summary><p>Cadastre a parte extensionista como um componente do tipo ACEx com a carga horária correspondente. Assim ela é contada na verificação dos 10% sem distorcer a distribuição dos eixos.</p></details>
+        <details><summary>Em quais navegadores funciona? Funciona sem internet?</summary><p>Funciona em navegadores atuais (Chrome, Edge, Firefox e Safari), no computador e no tablet. Depois do primeiro acesso, abre mesmo sem internet. No Chrome e no Edge é possível manter um arquivo sincronizado no computador; nos demais navegadores, o arquivo é baixado quando você pede.</p></details>
+        <details><summary>Usei o antigo Gestor PPC. Consigo abrir meus arquivos?</summary><p>Sim. Os arquivos CSV do Gestor PPC são abertos normalmente em Arquivo › Abrir.</p></details>
+        <details><summary>Posso adaptar a ferramenta para outro curso ou contribuir com melhorias?</summary><p>Sim. O código é livre (GPL-3.0) e os referenciais da DCN ficam em um bloco isolado do código. Sugestões e relatos de problemas são bem-vindos no repositório do GitHub. Versões modificadas devem manter o crédito ao autor original e continuar livres.</p></details>
+      </div>
+    </section>
+
+    <section class="lp-sec alt" id="citar" aria-labelledby="citarTit"><div class="lp-in">
+      <h2 class="lp-h2" id="citarTit">Como citar</h2>
+      <p class="lp-sub">Se o DCN Farmácia apoiou o trabalho do seu NDE, uma pesquisa ou uma publicação, cite a ferramenta. A citação é a forma de reconhecer e de manter o projeto vivo.</p>
+      <div class="cite-box">BOTTACIN, Wallace Entringer. <strong>DCN Farmácia</strong>: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.</div>
+      <p class="lp-sub" style="margin-top:14px;margin-bottom:0">O repositório traz o arquivo <a href="https://github.com/wallacebottacin/dcn-farmacia/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a>, que o GitHub converte para APA e BibTeX.</p>
+    </div></section>
+  </main>
+  <footer class="lp-foot">
+    <p><strong>DCN Farmácia</strong> · desenvolvido por Prof. Dr. Wallace Entringer Bottacin, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco (UFPE).</p>
+    <p>Software livre sob a <a href="https://github.com/wallacebottacin/dcn-farmacia/blob/main/LICENSE" rel="noopener license">licença GPL-3.0</a>, com termo de atribuição · Registro de programa de computador no INPI · <a href="https://github.com/wallacebottacin/dcn-farmacia" rel="noopener">Código-fonte</a> · <a href="https://github.com/wallacebottacin/dcn-farmacia/issues" rel="noopener">Relatar problema</a></p>
+    <p>Ferramenta independente de apoio ao NDE, sem vínculo oficial com o Ministério da Educação ou o Conselho Nacional de Educação.</p>
+  </footer>
+</div>
+
+<!-- ══ APLICATIVO ═══════════════════════════════════════════ -->
+<div id="appShell" hidden>
+  <header class="app-hdr">
+    <div class="hdr-ico"><img src="assets/img/icon.svg" alt="DCN Farmácia" width="36" height="36"></div>
+    <div class="hdr-info">
+      <div class="hdr-title" id="hdrTitle">-</div>
+      <div class="hdr-sub" id="hdrSub" aria-live="polite">Carregando…</div>
+    </div>
+    <div class="hdr-btns">
+      <div class="file-wrap">
+        <button class="btn-hdr" id="btnFileMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fileDropMenu">Arquivo ▾</button>
+        <div id="fileDropMenu" class="file-drop" hidden role="menu">
+          <button class="btn btn-sm" data-act="new" role="menuitem">✦ Novo PPC em branco</button>
+          <button class="btn btn-sm" data-act="open" role="menuitem">📂 Abrir arquivo…</button>
+          <div class="menu-sep"></div>
+          <button class="btn btn-sm" data-act="link" role="menuitem">💾 Salvar no computador</button>
+          <button class="btn btn-sm btn-p" data-act="download" role="menuitem">⬇ Baixar arquivo do PPC (.json)</button>
+          <button class="btn btn-sm" data-act="sheet" role="menuitem">📊 Exportar planilha para Excel</button>
+          <button class="btn btn-sm" data-act="csv" role="menuitem">🧾 Exportar CSV completo</button>
+          <div class="menu-sep"></div>
+          <button class="btn btn-sm" data-act="version" role="menuitem">🗓 Registrar nova versão de hoje</button>
+          <button class="btn btn-sm" data-act="report" role="menuitem">🖨 Relatório para o NDE</button>
+          <button class="btn btn-sm" data-act="home" role="menuitem">↩ Página inicial</button>
+        </div>
+      </div>
+      <div class="file-wrap">
+        <button class="btn-hdr" id="btnHelpMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="helpDropMenu">Ajuda ▾</button>
+        <div id="helpDropMenu" class="file-drop" hidden role="menu">
+          <button class="btn btn-sm" data-act="tour" role="menuitem">🧭 Primeiros passos</button>
+          <button class="btn btn-sm" data-act="guide" role="menuitem">📖 Guia da DCN</button>
+          <button class="btn btn-sm" data-act="about" role="menuitem">ℹ️ Sobre e como citar</button>
+          <a class="btn btn-sm" href="https://github.com/wallacebottacin/dcn-farmacia/issues" target="_blank" rel="noopener" role="menuitem">🐞 Relatar problema ou sugestão</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="tab-bar" role="tablist" aria-label="Seções do PPC">
+    <button class="tab active" data-tab="ppc" role="tab">📋  PPC</button>
+    <button class="tab" data-tab="dash" role="tab">✅  Painel DCN<span id="confCount"></span></button>
+    <button class="tab" data-tab="graph" role="tab">🌿  Caminho Formativo</button>
+    <button class="tab" data-tab="trails" role="tab">🧭  Trilhas</button>
+    <button class="tab" data-tab="pend" role="tab">⚠️  Pendências<span id="pendCount"></span></button>
+    <button class="tab" data-tab="report" role="tab">🖨  Relatório</button>
+    <button class="tab" data-tab="guide" role="tab">📖  Guia da DCN</button>
+  </nav>
+  <div id="versionBanner" class="vbanner"></div>
+
+  <main id="appMain">
+  <section id="ppcView" class="main" aria-label="Matriz curricular">
+    <div class="stack">
+      <div class="card" id="coursePanel">
+        <div class="card-h">
+          <h2 id="coursePanelTitle">Curso</h2>
+          <button class="btn btn-sm" id="btnToggleCourse" aria-expanded="false" aria-controls="courseForm">⚙ Configurações do curso</button>
+        </div>
+        <div style="padding:18px 22px">
+          <div class="kpi-row" id="kpiRow"></div>
+          <div class="cform" id="courseForm" hidden>
+            <div class="fld"><label class="flbl" for="fName">Nome do curso</label><input class="fi" id="fName" autocomplete="off"></div>
+            <div class="fld"><label class="flbl" for="fInst">Instituição</label><input class="fi" id="fInst" autocomplete="organization" placeholder="Opcional"></div>
+            <div class="fld"><label class="flbl" for="fTotal">CH total (h) <button type="button" class="info-btn" onclick="showHelp(this,'total')" aria-label="Ajuda: CH total">ⓘ</button></label><input class="fi" type="number" id="fTotal" min="0" step="any"></div>
+            <div class="fld"><label class="flbl" for="fRequired">Meta obrigatórias (h) <button type="button" class="info-btn" onclick="showHelp(this,'required')" aria-label="Ajuda: obrigatórias">ⓘ</button></label><input class="fi" type="number" id="fRequired" min="0" step="any"></div>
+            <div class="fld"><label class="flbl" for="fElective">CH mín. eletivas (h) <button type="button" class="info-btn" onclick="showHelp(this,'elective')" aria-label="Ajuda: eletivas">ⓘ</button></label><input class="fi" type="number" id="fElective" min="0" step="any"></div>
+            <div class="fld"><label class="flbl" for="fInternship">Meta estágio (h) <button type="button" class="info-btn" onclick="showHelp(this,'internship')" aria-label="Ajuda: estágio">ⓘ</button></label><input class="fi" type="number" id="fInternship" min="0" step="any"></div>
+            <div class="fld"><label class="flbl" for="fAcex">Extensão (% da CH) <button type="button" class="info-btn" onclick="showHelp(this,'acex')" aria-label="Ajuda: extensão">ⓘ</button></label><input class="fi" type="number" id="fAcex" min="0" step="any"></div>
+            <div class="fld"><label class="flbl" for="fActivities">Ativ. compl. (% da CH) <button type="button" class="info-btn" onclick="showHelp(this,'activities')" aria-label="Ajuda: atividades complementares">ⓘ</button></label><input class="fi" type="number" id="fActivities" min="0" step="any"></div>
+            <div class="fld"><label class="flbl" for="fVersionDate">Data da versão <button type="button" class="info-btn" onclick="showHelp(this,'version')" aria-label="Ajuda: versão">ⓘ</button></label><input class="fi" type="date" id="fVersionDate"></div>
+            <div class="fld"><label class="flbl" for="fVersionStatus">Situação da versão</label><select class="fs" id="fVersionStatus">
+              <option value="em elaboração">Em elaboração</option>
+              <option value="para apreciação do NDE">Para apreciação do NDE</option>
+              <option value="aprovada pelo NDE">Aprovada pelo NDE</option>
+              <option value="aprovada pelo Colegiado">Aprovada pelo Colegiado</option>
+            </select></div>
+          </div>
+        </div>
+      </div>
+      <div class="row" id="periodsToolbar">
+        <span class="lbl">Períodos</span>
+        <input class="fi" id="discFilter" type="search" placeholder="🔍 Filtrar disciplinas…" aria-label="Filtrar disciplinas por nome ou competência" autocomplete="off" style="max-width:250px;padding:7px 12px;font-size:13px">
+        <span id="discFilterCount" class="lbl" style="text-transform:none;letter-spacing:0" hidden></span>
+        <div class="spacer"></div>
+        <button class="btn btn-sm btn-p" id="btnAddPeriod">+ Adicionar período</button>
+      </div>
+      <div class="periods" id="periodsList"></div>
+      <div class="card" id="eBankPanel">
+        <div class="card-h"><h2>Eletivas e optativas · banco e períodos</h2>
+          <button class="btn btn-sm btn-p" id="btnAddElective">+ Nova eletiva (banco)</button>
+        </div>
+        <div style="padding:14px 22px"><div id="electiveList"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="dashView" class="main" hidden aria-label="Painel DCN"><div class="dash" id="dashContent"></div></section>
+  <section id="graphView" class="main" hidden aria-label="Caminho formativo"><div id="graphContent"></div></section>
+  <section id="trailsView" class="main" hidden aria-label="Trilhas formativas"><div id="trailsContent" class="stack"></div></section>
+  <section id="pendView" class="main" hidden aria-label="Pendências"><div id="pendContent"></div></section>
+  <section id="reportView" class="main" hidden aria-label="Relatório"><div id="reportContent"></div></section>
+  <section id="guideView" class="main" hidden aria-label="Guia da DCN"><div class="card"><div class="card-h"><h2>📖 Guia da DCN de Farmácia</h2></div><div style="padding:22px 26px"><div class="guia" id="guideContent"></div></div></div></section>
+  </main>
+
+  <footer class="app-footer">
+    <span id="footCredits"></span><span id="footVersion"></span>
+  </footer>
+</div>
+
+<!-- MODAL: disciplina -->
+<div class="mbg" id="discModal" role="dialog" aria-modal="true" aria-labelledby="discModalTitle">
+  <div class="mbox">
+    <div class="mhd">
+      <span class="mtitle" id="discModalTitle">Disciplina</span>
+      <button class="btn btn-ico btn-g" id="btnCloseDisc" aria-label="Fechar edição da disciplina">✕</button>
+    </div>
+    <div class="mbody" id="discModalBody"></div>
+    <div class="mft">
+      <button class="btn btn-d btn-sm" id="btnDeleteDisc">Excluir disciplina</button>
+      <div class="mft-r">
+        <button class="btn btn-sm" id="btnCancelDisc">Cancelar</button>
+        <button class="btn btn-p btn-sm" id="btnSaveDisc">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MODAL: nova versão -->
+<div class="mbg" id="dupModal" role="dialog" aria-modal="true" aria-labelledby="dupModalTitle">
+  <div class="mbox" style="width:min(540px,100%)">
+    <div class="mhd">
+      <span class="mtitle" id="dupModalTitle">🗓 Registrar nova versão de hoje</span>
+      <button class="btn btn-ico btn-g" onclick="closeDup()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="mbody" id="dupBody" style="font-size:14px;line-height:1.7"></div>
+    <div class="mft">
+      <span></span>
+      <div class="mft-r">
+        <button class="btn btn-sm" onclick="closeDup()">Cancelar</button>
+        <button class="btn btn-p btn-sm" onclick="dupVersionGo()">Registrar nova versão</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MODAL: sobre -->
+<div class="mbg" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+  <div class="mbox" style="width:min(580px,100%)">
+    <div class="mhd">
+      <span class="mtitle" id="aboutModalTitle">Sobre e como citar</span>
+      <button class="btn btn-ico btn-g" onclick="closeAbout()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="mbody" id="aboutBody"></div>
+    <div class="mft">
+      <span class="lbl" id="aboutFoot"></span>
+      <div class="mft-r"><button class="btn btn-p btn-sm" onclick="closeAbout()">Fechar</button></div>
+    </div>
+  </div>
+</div>
+<!-- MODAL: primeiros passos -->
+<div class="mbg" id="tutModal" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="mbox" style="width:min(620px,100%)">
+    <div class="mhd">
+      <span class="mtitle" id="tutTitle">Primeiros passos</span>
+      <button class="btn btn-ico btn-g" onclick="closeTutorial()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="mbody"><div class="tut-step" id="tutBody" style="min-height:220px" aria-live="polite"></div></div>
+    <div class="mft">
+      <div class="tut-dots" id="tutDots"></div>
+      <div class="mft-r">
+        <button class="btn btn-sm" id="tutPrev" onclick="tutNav(-1)">← Anterior</button>
+        <button class="btn btn-p btn-sm" id="tutNext" onclick="tutNav(1)">Próximo →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="info-popup" id="infoPopup" role="dialog" aria-label="Detalhes">
+  <button class="iclose" onclick="closeInfo()" aria-label="Fechar detalhes">✕</button>
+  <div id="infoPopupBody"></div>
+</div>
+<input type="file" id="hiddenFilePick" accept=".json,.csv,application/json,text/csv" hidden>
+
+<script src="assets/js/exemplo.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# DCN Farmácia
+
+> Ferramenta web gratuita e de código aberto (GPL-3.0) para Núcleos Docentes Estruturantes (NDE) adequarem o Projeto Pedagógico do Curso (PPC) de Farmácia às Diretrizes Curriculares Nacionais instituídas pela Resolução CNE/CES nº 6, de 19 de outubro de 2017. Funciona no navegador, sem cadastro e sem envio de dados.
+
+Autor: Prof. Dr. Wallace Entringer Bottacin, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco (UFPE).
+Endereço: https://wallacebottacin.github.io/dcn-farmacia/
+Código-fonte: https://github.com/wallacebottacin/dcn-farmacia
+Idioma: português do Brasil.
+
+## O que a ferramenta verifica (com o dispositivo da Resolução)
+
+- Carga horária referencial de 4.000 horas (Art. 7º, § 1º).
+- Distribuição da carga horária, excetuados estágio e atividades complementares: 50% Cuidado em Saúde, 40% Tecnologia e Inovação em Saúde, 10% Gestão em Saúde (Art. 7º, § 2º).
+- Conteúdos de Ciências Farmacêuticas em no mínimo 50% da carga horária, excluído o estágio (Art. 7º, § 3º).
+- Estágio com no mínimo 20% da carga horária total, iniciado até o 3º semestre, distribuído em 60% fármacos, cosméticos, medicamentos e assistência farmacêutica; 30% análises clínicas, genéticas, toxicológicas e alimentos; 10% especificidades institucionais e regionais (Art. 8º, §§ 2º e 3º).
+- Farmácia Universitária como cenário obrigatório de estágio, cenários do SUS e no máximo 10 estudantes por preceptor (Art. 8º, §§ 4º a 6º).
+- Atividades complementares obrigatórias, com no máximo 3% da carga horária total (Art. 10).
+- TCC recomendável e, se adotado, regulamentado (Art. 9º).
+- Competências dos três eixos (Art. 5º, §§ 2º, 4º e 6º) mapeadas por disciplina com níveis de Bloom (N1 Conhecer, N2 Aplicar, N3 Dominar).
+- Áreas de conhecimento: ciências humanas e sociais, exatas, biológicas, da saúde e farmacêuticas (Art. 6º).
+- Itens documentais: metodologias ativas, integração ensino-serviço, relação de 10 estudantes por docente nas práticas no SUS, coordenação por farmacêutico, colegiado, TICs e vedação da nomenclatura "Farmácia-Bioquímica" (Arts. 11 a 21).
+- Norma complementar: extensão com no mínimo 10% da carga horária (Resolução CNE/CES nº 7/2018).
+
+## Recursos
+
+- Matriz curricular por períodos, banco de eletivas e optativas, trilhas formativas.
+- Grafo de pré-requisitos (caminho formativo) com foco por competência ou área.
+- Painel de conformidade, pendências por disciplina, versões datadas do PPC.
+- Relatório para o NDE (impressão ou PDF), planilha para Excel, arquivo do PPC (.json) para compartilhar.
+- Funciona offline após o primeiro acesso (PWA).
+
+## Como citar
+
+BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+
+## Links
+
+- [Aplicação e guia da DCN](https://wallacebottacin.github.io/dcn-farmacia/)
+- [Guia da DCN artigo por artigo](https://wallacebottacin.github.io/dcn-farmacia/#guia)
+- [Perguntas frequentes](https://wallacebottacin.github.io/dcn-farmacia/#perguntas)
+- [Código-fonte e documentação](https://github.com/wallacebottacin/dcn-farmacia)
+- [Arquivo de citação (CITATION.cff)](https://github.com/wallacebottacin/dcn-farmacia/blob/main/CITATION.cff)
