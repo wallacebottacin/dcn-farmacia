@@ -4,6 +4,9 @@ O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Novo
+- Botão "Copiar" em todas as referências (página inicial, guia e tela "Sobre"). A cópia preserva o negrito ao colar no Word e acrescenta, nas referências on-line, o "Acesso em:" com a data do dia (ABNT NBR 6023).
+
 ### SEO e descoberta
 - Página própria e indexável para o guia das Diretrizes Curriculares Nacionais de Farmácia (/guia/), com sumário, referências e dados estruturados de artigo e trilha de navegação.
 - Título, descrição, dados estruturados (WebSite, WebPage, SoftwareApplication, Legislation, FAQ, HowTo) e sitemap com imagens revisados.

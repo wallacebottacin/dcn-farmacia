@@ -873,3 +873,10 @@ noscript .nojs{display:block;max-width:760px;margin:20px auto;padding:16px;borde
 .crumb{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
 .crumb a{color:var(--muted);text-decoration:none}
 .lp .btn{white-space:normal;text-align:center;line-height:1.35}
+/* Referências com botão "Copiar" */
+.ref{border:1px solid var(--bd);border-radius:var(--r-sm);padding:12px 14px;margin:0 0 10px;background:var(--sf)}
+.ref .ref-t{margin:0 0 8px}
+.cite-box.ref .ref-t{margin-bottom:12px}
+.ref-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ref-copy.ok{border-color:var(--ok);color:var(--ok)}
+.ref-st{font-size:12px;color:var(--muted)}

@@ -2553,7 +2553,8 @@ function openAbout(){
 }
 function closeAbout(){document.getElementById('aboutModal').classList.remove('on');}
 function copyCite(){
-  const txt=CREDITS.citacao;
+  const M=['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'],d=new Date();
+  const txt=`${CREDITS.citacao} Acesso em: ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}.`;
   (navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('Referência copiada.'),()=>{
     const r=document.createRange(),el=document.getElementById('aboutCite');r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('Selecione e copie com Ctrl+C.');
   });
