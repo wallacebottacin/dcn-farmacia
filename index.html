@@ -62,7 +62,11 @@ const CREDITS={
 Object.freeze(APP);Object.freeze(CREDITS);
 </script>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/app.css?v=__BUILD__">
 <link rel="stylesheet" href="assets/css/rodape.css?v=__BUILD__">
 </head>
@@ -80,7 +84,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
       <a href="#perguntas">Perguntas</a>
       <a href="#citar">Como citar</a>
       <a href="https://github.com/wallacebottacin/dcn-farmacia" rel="noopener">GitHub</a>
-      <a class="lp-lc" href="https://labcoral.org/" rel="noopener" title="Lab Coral · Laboratório de Saúde Digital e IA Aplicada à Clínica"><img src="assets/img/labcoral.svg" alt="" width="26" height="21">Lab Coral</a>
+      <a class="lp-lc" href="https://labcoral.org/" rel="noopener" title="Lab Coral · Laboratório de Saúde Digital e IA Aplicada à Clínica" target="_blank"><img src="assets/img/labcoral.svg" alt="" width="26" height="21">Lab Coral</a>
     </nav>
   </header>
   <main id="conteudo">
@@ -182,7 +186,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
     </section>
 
     <section class="lp-sec lp-real" aria-labelledby="realTit">
-      <a class="lp-real-in" href="https://labcoral.org/" rel="noopener">
+      <a class="lp-real-in" href="https://labcoral.org/" rel="noopener" target="_blank">
         <img src="assets/img/labcoral.svg" alt="Logotipo do Lab Coral" width="120" height="98">
         <div>
           <p class="lp-kicker" style="margin-bottom:10px">Realização</p>
@@ -202,11 +206,11 @@ Object.freeze(APP);Object.freeze(CREDITS);
   <!-- rodape:inicio -->
 <footer class="rp" style="--rp-cor:#2a7264;--rp-fundo:#f5f4f2">
   <div class="rp-in">
-    <a class="rp-marca" href="https://labcoral.org/" rel="noopener"><img src="assets/img/labcoral.svg" alt="" width="44" height="36"><span><strong>Lab Coral</strong><span>Laboratório de Saúde Digital e IA Aplicada à Clínica · UFPE</span></span></a>
+    <a class="rp-marca" href="https://labcoral.org/" target="_blank" rel="noopener"><img src="assets/img/labcoral.svg" alt="" width="44" height="36"><span class="rp-marca-n">Lab Coral</span><span class="rp-marca-d">Laboratório de Saúde Digital e IA Aplicada à Clínica · UFPE</span></a>
     <div class="rp-cols">
       <div>
         <p class="rp-t">Produto</p>
-        <p><strong>DCN Farmácia</strong>, versão 1.1.0. Desenvolvido por Prof. Dr. Wallace Entringer Bottacin, no Departamento de Ciências Farmacêuticas da Universidade Federal de Pernambuco (UFPE).</p>
+        <p><strong>DCN Farmácia</strong>, versão 1.1.0. Desenvolvido por <a href="https://wallacebottacin.com.br/" target="_blank" rel="noopener author">Prof. Dr. Wallace Entringer Bottacin</a>, no Departamento de Ciências Farmacêuticas da Universidade Federal de Pernambuco (UFPE).</p>
       </div>
       <div>
         <p class="rp-t">Registro e maturidade</p>
@@ -219,7 +223,8 @@ Object.freeze(APP);Object.freeze(CREDITS);
       <div>
         <p class="rp-t">Contato</p>
         <p>Parcerias, colaborações e relato de problemas: <a href="mailto:wallace.bottacin@ufpe.br">wallace.bottacin@ufpe.br</a></p>
-        <p><a href="https://github.com/wallacebottacin/dcn-farmacia/issues" rel="noopener">Relatar problema no GitHub</a></p>
+        <p><a href="https://github.com/wallacebottacin/dcn-farmacia/issues" target="_blank" rel="noopener">Relatar problema no GitHub</a></p>
+        <p>Página pessoal: <a href="https://wallacebottacin.com.br/" target="_blank" rel="noopener author">wallacebottacin.com.br</a></p>
       </div>
     </div>
     <nav class="rp-links" aria-label="Informações institucionais">
@@ -336,7 +341,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
   </main>
 
   <footer class="app-footer">
-    <a class="foot-lc" href="https://labcoral.org/" rel="noopener"><img src="assets/img/labcoral.svg" alt="Lab Coral" width="22" height="18"></a> <span id="footCredits"></span><span id="footVersion"></span>
+    <a class="foot-lc" href="https://labcoral.org/" rel="noopener" target="_blank"><img src="assets/img/labcoral.svg" alt="Lab Coral" width="22" height="18"></a> <span id="footCredits"></span><span id="footVersion"></span>
   </footer>
 </div>
 

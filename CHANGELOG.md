@@ -5,6 +5,8 @@ O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/).
 ## [Não lançado] · 2026-12-20
 - Rodapé padronizado com registro no INPI, nível de maturidade tecnológica (TRL 9), DOI e e-mail institucional para parcerias, colaborações e relato de problemas.
 - Política de privacidade e termos de uso e isenção de responsabilidade.
+- Novo logotipo e favicon (matriz curricular com marca de conformidade) e escala tipográfica revisada na página inicial, sem o espaço em branco antes do rodapé.
+- Fontes carregadas sem troca visível (pré-carregamento e font-display: optional); links para o Lab Coral e para a página pessoal do autor abrem em nova aba.
 - SEO: imagem de compartilhamento, cartões sociais, dados estruturados com DOI e registro no INPI, sitemap e robots atualizados.
 
 ## [Não lançado]
