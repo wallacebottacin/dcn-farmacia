@@ -22,7 +22,7 @@ Conforme a seção 7, alíneas b, c e e, da GPLv3, este programa é distribuído
 
 ## Registro
 
-Programa de computador com registro no Instituto Nacional da Propriedade Industrial (INPI). A licença livre acima não altera a titularidade da obra, protegida pela Lei nº 9.609/1998 e pela Lei nº 9.610/1998.
+Pedido de Registro de Programa de Computador no Instituto Nacional da Propriedade Industrial (INPI) em preparação; a autoria está documentada pelo depósito no Zenodo (DOI 10.5281/zenodo.25452062). A licença livre acima não altera a titularidade da obra, protegida pela Lei nº 9.609/1998 e pela Lei nº 9.610/1998.
 
 ## Componentes de terceiros
 
