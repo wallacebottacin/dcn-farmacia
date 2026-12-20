@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DCN Farmácia · adequação do PPC às Diretrizes Curriculares (Res. CNE/CES 6/2017)</title>
+<title>DCN Farmácia · Diretrizes Curriculares Nacionais do curso de Farmácia</title>
 <meta name="description" content="Ferramenta gratuita para o NDE adequar o PPC de Farmácia às DCN (Res. CNE/CES 6/2017): eixos, Ciências Farmacêuticas, estágio, competências e relatório.">
 <meta name="keywords" content="DCN Farmácia, diretrizes curriculares nacionais farmácia, Resolução CNE/CES 6/2017, PPC farmácia, projeto pedagógico do curso, NDE, matriz curricular, curso de farmácia, eixos de formação, cuidado em saúde, estágio farmácia, ciências farmacêuticas">
 <meta name="author" content="Wallace Entringer Bottacin">
@@ -31,7 +31,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="DCN Farmácia">
-<meta property="og:title" content="DCN Farmácia · seu PPC de Farmácia conforme as Diretrizes Curriculares">
+<meta property="og:title" content="DCN Farmácia · Diretrizes Curriculares Nacionais do curso de Farmácia no seu PPC">
 <meta property="og:description" content="Monte a matriz curricular e veja, em tempo real, a conformidade com a Resolução CNE/CES nº 6/2017. Gratuito, de código aberto e sem cadastro.">
 <meta property="og:url" content="https://wallacebottacin.github.io/dcn-farmacia/">
 <meta property="og:image" content="https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png">
@@ -47,6 +47,28 @@
 {
   "@context":"https://schema.org",
   "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://wallacebottacin.github.io/dcn-farmacia/#site",
+      "url":"https://wallacebottacin.github.io/dcn-farmacia/",
+      "name":"DCN Farmácia",
+      "alternateName":["Diretrizes Curriculares Nacionais de Farmácia","DCN de Farmácia"],
+      "inLanguage":"pt-BR",
+      "publisher":{"@id":"https://labcoral.org/#org"},
+      "hasPart":[{"@type":"WebPage","@id":"https://wallacebottacin.github.io/dcn-farmacia/guia/","url":"https://wallacebottacin.github.io/dcn-farmacia/guia/","name":"Guia das Diretrizes Curriculares Nacionais de Farmácia"}]
+    },
+    {
+      "@type":"WebPage",
+      "@id":"https://wallacebottacin.github.io/dcn-farmacia/#pagina",
+      "url":"https://wallacebottacin.github.io/dcn-farmacia/",
+      "name":"DCN Farmácia · Diretrizes Curriculares Nacionais do curso de Farmácia",
+      "isPartOf":{"@id":"https://wallacebottacin.github.io/dcn-farmacia/#site"},
+      "about":{"@id":"https://wallacebottacin.github.io/dcn-farmacia/#resolucao"},
+      "mainEntity":{"@id":"https://wallacebottacin.github.io/dcn-farmacia/#app"},
+      "inLanguage":"pt-BR",
+      "primaryImageOfPage":"https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png",
+      "dateModified":"2026-12-20"
+    },
     {
       "@type":["SoftwareApplication","WebApplication"],
       "@id":"https://wallacebottacin.github.io/dcn-farmacia/#app",
@@ -153,7 +175,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
 </script>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/app.css?v=__BUILD__">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -165,7 +187,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
     <a class="lp-brand" href="./"><img src="assets/img/icon.svg" alt="" width="40" height="40"><span class="bt"><span class="wm">DCN Farmácia</span><span class="sub"><i>por</i>Lab Coral · UFPE</span></span></a>
     <nav class="lp-links" aria-label="Seções da página">
       <a href="#como-funciona">Como funciona</a>
-      <a href="#guia">Guia da DCN</a>
+      <a href="guia/">Guia da DCN</a>
       <a href="#perguntas">Perguntas</a>
       <a href="#citar">Como citar</a>
       <a href="https://github.com/wallacebottacin/dcn-farmacia" rel="noopener">GitHub</a>
@@ -236,61 +258,23 @@ Object.freeze(APP);Object.freeze(CREDITS);
     </section>
 
     <section class="lp-sec alt" id="guia" aria-labelledby="guiaTit"><div class="lp-in">
-      <h2 class="lp-h2" id="guiaTit">Guia da DCN de Farmácia</h2>
-      <p class="lp-sub">O que a Resolução CNE/CES nº 6/2017 exige do PPC, artigo por artigo, e como o DCN Farmácia trata cada exigência.</p>
-      <div class="guia" id="guiaDcn">
-        <h3>A quem a Resolução se aplica</h3>
-        <p>A Resolução CNE/CES nº 6, de 19 de outubro de 2017, institui as Diretrizes Curriculares Nacionais do Curso de Graduação em Farmácia. Elas valem para todos os cursos do país e orientam a organização, o desenvolvimento e a avaliação dos projetos pedagógicos (Arts. 1º e 2º). As instituições tiveram dois anos para implantá-las, e os cursos iniciados depois desse prazo se submetem integralmente a elas (Art. 21). A Resolução revogou a Resolução CNE/CES nº 2/2002 (Art. 22).</p>
-
-        <h3>Perfil do egresso</h3>
-        <p>O farmacêutico formado é um profissional da saúde com formação centrada nos fármacos, nos medicamentos e na assistência farmacêutica e, de forma integrada, em análises clínicas e toxicológicas, cosméticos e alimentos (Art. 3º). A formação deve ser humanista, crítica, reflexiva e generalista, articulada ao SUS, à tecnologia, à inovação e à tomada de decisão baseada em evidências (Art. 4º).</p>
-        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> o perfil do egresso é o ponto de chegada. Todas as verificações abaixo existem para mostrar se a matriz curricular, de fato, forma esse profissional.</p>
-
-        <h3>Os três eixos e as competências (Art. 5º)</h3>
-        <p>A formação se estrutura em três eixos: <strong>Cuidado em Saúde</strong>, <strong>Tecnologia e Inovação em Saúde</strong> e <strong>Gestão em Saúde</strong>. Para cada eixo, a Resolução descreve as competências esperadas: 17 incisos para o Cuidado (§ 2º), os produtos, processos e serviços da Tecnologia e Inovação (§ 4º) e as competências de Gestão, organizadas em identificar necessidades, elaborar planos e desenvolver pessoas (§ 6º).</p>
-        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> cada competência recebe um código (CS01 a CS17, TI01 a TI12, GS01 a GS12, com subcódigos quando o inciso reúne mais de uma competência). Na edição de cada disciplina você marca as competências do eixo dela e o nível esperado: N1 Conhecer, N2 Aplicar ou N3 Dominar (taxonomia de Bloom). O painel aponta competências órfãs, que nenhuma disciplina trabalha, e competências que não chegam ao N3 em nenhum momento do curso.</p>
-
-        <h3>Áreas de conhecimento (Art. 6º)</h3>
-        <p>A formação requer, além de pesquisa, gestão e empreendedorismo, cinco grandes áreas integradas: ciências humanas e sociais aplicadas (I), ciências exatas (II), ciências biológicas (III), ciências da saúde (IV) e ciências farmacêuticas (V), estas detalhadas em quinze alíneas, da assistência farmacêutica à gestão e ao empreendedorismo.</p>
-        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> essas áreas aparecem como atividades-meio, com códigos AM (áreas de base) e CF (Ciências Farmacêuticas). Qualquer disciplina pode receber esses códigos, independentemente do eixo.</p>
-
-        <h3>Carga horária e sua distribuição (Art. 7º)</h3>
-        <p>O curso tem carga horária referencial de <strong>4.000 horas</strong> (§ 1º). Excetuados o estágio e as atividades complementares, a carga horária se distribui assim (§ 2º):</p>
-        <table><thead><tr><th>Eixo</th><th>Percentual</th></tr></thead><tbody><tr><td>Cuidado em Saúde</td><td>50%</td></tr><tr><td>Tecnologia e Inovação em Saúde</td><td>40%</td></tr><tr><td>Gestão em Saúde</td><td>10%</td></tr></tbody></table>
-        <p>Os conteúdos de Ciências Farmacêuticas devem corresponder a <strong>no mínimo 50%</strong> da carga horária do curso, excetuado o estágio (§ 3º).</p>
-        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> o percentual de cada eixo é a carga horária das disciplinas daquele eixo dividida pela soma das disciplinas com eixo definido, sem estágio, ACEx e atividades complementares. O painel também calcula quantas horas ajustar, levando em conta que acrescentar horas a um eixo aumenta a base. O indicador de Ciências Farmacêuticas soma as disciplinas que têm ao menos um código CF.</p>
-
-        <h3>Estágio curricular (Art. 8º)</h3>
-        <ul>
-          <li>Etapa obrigatória, regulamentada e institucionalizada, sob orientação docente, na IES ou fora dela por convênio (caput e § 1º);</li>
-          <li>Em complexidade crescente, distribuída ao longo do curso e iniciada <strong>no máximo no terceiro semestre</strong> (§ 2º);</li>
-          <li>Com <strong>no mínimo 20%</strong> da carga horária total, distribuída em 60% fármacos, cosméticos, medicamentos e assistência farmacêutica; 30% análises clínicas, genéticas e toxicológicas e alimentos; e 10% especificidades institucionais e regionais (§ 3º);</li>
-          <li>Em cenários do SUS nos diversos níveis de complexidade (§ 4º), com a <strong>Farmácia Universitária</strong> como cenário obrigatório para todos os estudantes (§ 5º);</li>
-          <li>Orientado por docente farmacêutico, com preceptor local, na proporção máxima de <strong>10 estudantes por preceptor</strong> (§ 6º).</li>
-        </ul>
-        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> componentes do tipo Estágio recebem um cenário de prática. A ferramenta verifica o mínimo de 20%, o período de início e a distribuição 60/30/10. Os itens que dependem de convênios e regulamentos ficam no checklist documental do NDE.</p>
-
-        <h3>Trabalho de Conclusão de Curso (Art. 9º)</h3>
-        <p>O TCC é recomendável, sob orientação docente. Se o curso o adotar, precisa regulamentá-lo, com carga horária, formas de apresentação, orientação e coordenação.</p>
-
-        <h3>Atividades complementares (Art. 10)</h3>
-        <p>São requisito para a formação (monitoria, iniciação científica, extensão, eventos, estágios não obrigatórios) e devem ser regulamentadas, com no máximo <strong>3%</strong> da carga horária total, validadas por Comissão de Docentes designada pela coordenação.</p>
-
-        <h3>Organização pedagógica (Arts. 11 e 12)</h3>
-        <p>O projeto é centrado na aprendizagem do estudante, com o professor como facilitador. A Resolução pede metodologias ativas, interdisciplinaridade, avaliação permanente do curso em consonância com o Sinaes, diversificação dos cenários de ensino desde o início do curso e acessibilidade pedagógica e atitudinal (Art. 11). As atividades práticas integram o curso ao SUS, com relação máxima de <strong>10 estudantes por docente</strong> e ênfase na atenção básica (Art. 12, § 2º). A estrutura deve favorecer a flexibilização curricular sem perda dos conhecimentos essenciais (Art. 12, § 6º, IV).</p>
-        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> eletivas e optativas podem ficar em um banco, sem período fixo, e ser organizadas em trilhas formativas sugeridas. A carga horária mínima de eletivas é configurável.</p>
-
-        <h3>Coordenação, colegiado e corpo docente (Arts. 13 a 15)</h3>
-        <p>A coordenação cabe exclusivamente a docente do quadro permanente graduado em Farmácia (Art. 13). O curso deve ter Colegiado regulamentado (Art. 14). Os componentes específicos das ciências farmacêuticas são ministrados exclusivamente por docentes formados em Farmácia, com qualificação e capacitação permanentes (Art. 15).</p>
-
-        <h3>Integração, avaliação, tecnologias e infraestrutura (Arts. 16 a 20)</h3>
-        <p>A IES participa da integração ensino-serviço-comunidade e da educação permanente dos profissionais da rede (Art. 16). A avaliação dos estudantes se baseia em competências, habilidades, atitudes e conhecimentos (Art. 17). O curso atende às demandas sociais e às políticas institucionais do PDI (Art. 18), usa Tecnologias de Informação e Comunicação (Art. 19) e conta com infraestrutura adequada (Art. 20). É vedada a nomenclatura "Farmácia-Bioquímica" ou qualquer adjetivação de habilitação (Art. 21, § 3º).</p>
-        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> esses dispositivos dependem de documentos e práticas, e não da matriz. Eles aparecem no checklist documental do Painel DCN, que o NDE marca e que segue para o relatório.</p>
-
-        <h3>Norma complementar: curricularização da extensão</h3>
-        <p>A Resolução CNE/CES nº 7/2018 exige que as atividades de extensão componham no mínimo 10% da carga horária curricular. Ela não faz parte das DCN de Farmácia, mas vale para todos os cursos de graduação.</p>
-        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> a extensão é cadastrada como componente do tipo ACEx e verificada como norma complementar.</p>
-        <p style="font-size:13px;color:var(--muted)">Este guia é um resumo para orientar o trabalho do NDE e não substitui a leitura do texto oficial da Resolução, publicado no Diário Oficial da União de 20 de outubro de 2017, Seção 1, p. 30.</p>
+      <h2 class="lp-h2" id="guiaTit">Diretrizes Curriculares Nacionais de Farmácia em resumo</h2>
+      <p class="lp-sub">As DCN do curso de graduação em Farmácia foram instituídas pela Resolução CNE/CES nº 6, de 19 de outubro de 2017, e valem para todos os cursos do país. Estas são as exigências que mais pesam na matriz curricular do PPC:</p>
+      <div class="guia">
+        <table>
+          <thead><tr><th>Exigência para o PPC de Farmácia</th><th>Dispositivo</th></tr></thead>
+          <tbody>
+            <tr><td>Carga horária referencial de 4.000 horas</td><td>Art. 7º, § 1º</td></tr>
+            <tr><td>Eixos de formação: 50% Cuidado em Saúde, 40% Tecnologia e Inovação em Saúde, 10% Gestão em Saúde (sem estágio e atividades complementares)</td><td>Art. 7º, § 2º</td></tr>
+            <tr><td>Ciências Farmacêuticas em no mínimo 50% da carga horária, excluído o estágio</td><td>Art. 7º, § 3º</td></tr>
+            <tr><td>Estágio com no mínimo 20% da carga horária total, iniciado até o 3º semestre</td><td>Art. 8º, §§ 2º e 3º</td></tr>
+            <tr><td>Estágio em 60% fármacos, cosméticos, medicamentos e assistência farmacêutica; 30% análises clínicas, genéticas, toxicológicas e alimentos; 10% especificidades institucionais e regionais</td><td>Art. 8º, § 3º, I a III</td></tr>
+            <tr><td>Farmácia Universitária como cenário obrigatório, estágio no SUS e até 10 estudantes por preceptor</td><td>Art. 8º, §§ 4º a 6º</td></tr>
+            <tr><td>Atividades complementares obrigatórias, com no máximo 3% da carga horária total</td><td>Art. 10</td></tr>
+            <tr><td>Competências do egresso nos eixos Cuidado, Tecnologia e Inovação e Gestão em Saúde</td><td>Art. 5º</td></tr>
+          </tbody>
+        </table>
+        <p><a class="btn btn-p" href="guia/">Ler o guia completo das DCN de Farmácia, artigo por artigo →</a></p>
       </div>
     </div></section>
 
@@ -509,9 +493,63 @@ Object.freeze(APP);Object.freeze(CREDITS);
   <button class="iclose" onclick="closeInfo()" aria-label="Fechar detalhes">✕</button>
   <div id="infoPopupBody"></div>
 </div>
+<template id="guiaTpl">
+        <h3>A quem a Resolução se aplica</h3>
+        <p>A Resolução CNE/CES nº 6, de 19 de outubro de 2017, institui as Diretrizes Curriculares Nacionais do Curso de Graduação em Farmácia. Elas valem para todos os cursos do país e orientam a organização, o desenvolvimento e a avaliação dos projetos pedagógicos (Arts. 1º e 2º). As instituições tiveram dois anos para implantá-las, e os cursos iniciados depois desse prazo se submetem integralmente a elas (Art. 21). A Resolução revogou a Resolução CNE/CES nº 2/2002 (Art. 22).</p>
+
+        <h3>Perfil do egresso</h3>
+        <p>O farmacêutico formado é um profissional da saúde com formação centrada nos fármacos, nos medicamentos e na assistência farmacêutica e, de forma integrada, em análises clínicas e toxicológicas, cosméticos e alimentos (Art. 3º). A formação deve ser humanista, crítica, reflexiva e generalista, articulada ao SUS, à tecnologia, à inovação e à tomada de decisão baseada em evidências (Art. 4º).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> o perfil do egresso é o ponto de chegada. Todas as verificações abaixo existem para mostrar se a matriz curricular, de fato, forma esse profissional.</p>
+
+        <h3>Os três eixos e as competências (Art. 5º)</h3>
+        <p>A formação se estrutura em três eixos: <strong>Cuidado em Saúde</strong>, <strong>Tecnologia e Inovação em Saúde</strong> e <strong>Gestão em Saúde</strong>. Para cada eixo, a Resolução descreve as competências esperadas: 17 incisos para o Cuidado (§ 2º), os produtos, processos e serviços da Tecnologia e Inovação (§ 4º) e as competências de Gestão, organizadas em identificar necessidades, elaborar planos e desenvolver pessoas (§ 6º).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> cada competência recebe um código (CS01 a CS17, TI01 a TI12, GS01 a GS12, com subcódigos quando o inciso reúne mais de uma competência). Na edição de cada disciplina você marca as competências do eixo dela e o nível esperado: N1 Conhecer, N2 Aplicar ou N3 Dominar (taxonomia de Bloom). O painel aponta competências órfãs, que nenhuma disciplina trabalha, e competências que não chegam ao N3 em nenhum momento do curso.</p>
+
+        <h3>Áreas de conhecimento (Art. 6º)</h3>
+        <p>A formação requer, além de pesquisa, gestão e empreendedorismo, cinco grandes áreas integradas: ciências humanas e sociais aplicadas (I), ciências exatas (II), ciências biológicas (III), ciências da saúde (IV) e ciências farmacêuticas (V), estas detalhadas em quinze alíneas, da assistência farmacêutica à gestão e ao empreendedorismo.</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> essas áreas aparecem como atividades-meio, com códigos AM (áreas de base) e CF (Ciências Farmacêuticas). Qualquer disciplina pode receber esses códigos, independentemente do eixo.</p>
+
+        <h3>Carga horária e sua distribuição (Art. 7º)</h3>
+        <p>O curso tem carga horária referencial de <strong>4.000 horas</strong> (§ 1º). Excetuados o estágio e as atividades complementares, a carga horária se distribui assim (§ 2º):</p>
+        <table><thead><tr><th>Eixo</th><th>Percentual</th></tr></thead><tbody><tr><td>Cuidado em Saúde</td><td>50%</td></tr><tr><td>Tecnologia e Inovação em Saúde</td><td>40%</td></tr><tr><td>Gestão em Saúde</td><td>10%</td></tr></tbody></table>
+        <p>Os conteúdos de Ciências Farmacêuticas devem corresponder a <strong>no mínimo 50%</strong> da carga horária do curso, excetuado o estágio (§ 3º).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> o percentual de cada eixo é a carga horária das disciplinas daquele eixo dividida pela soma das disciplinas com eixo definido, sem estágio, ACEx e atividades complementares. O painel também calcula quantas horas ajustar, levando em conta que acrescentar horas a um eixo aumenta a base. O indicador de Ciências Farmacêuticas soma as disciplinas que têm ao menos um código CF.</p>
+
+        <h3>Estágio curricular (Art. 8º)</h3>
+        <ul>
+          <li>Etapa obrigatória, regulamentada e institucionalizada, sob orientação docente, na IES ou fora dela por convênio (caput e § 1º);</li>
+          <li>Em complexidade crescente, distribuída ao longo do curso e iniciada <strong>no máximo no terceiro semestre</strong> (§ 2º);</li>
+          <li>Com <strong>no mínimo 20%</strong> da carga horária total, distribuída em 60% fármacos, cosméticos, medicamentos e assistência farmacêutica; 30% análises clínicas, genéticas e toxicológicas e alimentos; e 10% especificidades institucionais e regionais (§ 3º);</li>
+          <li>Em cenários do SUS nos diversos níveis de complexidade (§ 4º), com a <strong>Farmácia Universitária</strong> como cenário obrigatório para todos os estudantes (§ 5º);</li>
+          <li>Orientado por docente farmacêutico, com preceptor local, na proporção máxima de <strong>10 estudantes por preceptor</strong> (§ 6º).</li>
+        </ul>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> componentes do tipo Estágio recebem um cenário de prática. A ferramenta verifica o mínimo de 20%, o período de início e a distribuição 60/30/10. Os itens que dependem de convênios e regulamentos ficam no checklist documental do NDE.</p>
+
+        <h3>Trabalho de Conclusão de Curso (Art. 9º)</h3>
+        <p>O TCC é recomendável, sob orientação docente. Se o curso o adotar, precisa regulamentá-lo, com carga horária, formas de apresentação, orientação e coordenação.</p>
+
+        <h3>Atividades complementares (Art. 10)</h3>
+        <p>São requisito para a formação (monitoria, iniciação científica, extensão, eventos, estágios não obrigatórios) e devem ser regulamentadas, com no máximo <strong>3%</strong> da carga horária total, validadas por Comissão de Docentes designada pela coordenação.</p>
+
+        <h3>Organização pedagógica (Arts. 11 e 12)</h3>
+        <p>O projeto é centrado na aprendizagem do estudante, com o professor como facilitador. A Resolução pede metodologias ativas, interdisciplinaridade, avaliação permanente do curso em consonância com o Sinaes, diversificação dos cenários de ensino desde o início do curso e acessibilidade pedagógica e atitudinal (Art. 11). As atividades práticas integram o curso ao SUS, com relação máxima de <strong>10 estudantes por docente</strong> e ênfase na atenção básica (Art. 12, § 2º). A estrutura deve favorecer a flexibilização curricular sem perda dos conhecimentos essenciais (Art. 12, § 6º, IV).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> eletivas e optativas podem ficar em um banco, sem período fixo, e ser organizadas em trilhas formativas sugeridas. A carga horária mínima de eletivas é configurável.</p>
+
+        <h3>Coordenação, colegiado e corpo docente (Arts. 13 a 15)</h3>
+        <p>A coordenação cabe exclusivamente a docente do quadro permanente graduado em Farmácia (Art. 13). O curso deve ter Colegiado regulamentado (Art. 14). Os componentes específicos das ciências farmacêuticas são ministrados exclusivamente por docentes formados em Farmácia, com qualificação e capacitação permanentes (Art. 15).</p>
+
+        <h3>Integração, avaliação, tecnologias e infraestrutura (Arts. 16 a 20)</h3>
+        <p>A IES participa da integração ensino-serviço-comunidade e da educação permanente dos profissionais da rede (Art. 16). A avaliação dos estudantes se baseia em competências, habilidades, atitudes e conhecimentos (Art. 17). O curso atende às demandas sociais e às políticas institucionais do PDI (Art. 18), usa Tecnologias de Informação e Comunicação (Art. 19) e conta com infraestrutura adequada (Art. 20). É vedada a nomenclatura "Farmácia-Bioquímica" ou qualquer adjetivação de habilitação (Art. 21, § 3º).</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> esses dispositivos dependem de documentos e práticas, e não da matriz. Eles aparecem no checklist documental do Painel DCN, que o NDE marca e que segue para o relatório.</p>
+
+        <h3>Norma complementar: curricularização da extensão</h3>
+        <p>A Resolução CNE/CES nº 7/2018 exige que as atividades de extensão componham no mínimo 10% da carga horária curricular. Ela não faz parte das DCN de Farmácia, mas vale para todos os cursos de graduação.</p>
+        <p class="na-ferramenta"><strong>No DCN Farmácia:</strong> a extensão é cadastrada como componente do tipo ACEx e verificada como norma complementar.</p>
+        <p style="font-size:13px;color:var(--muted)">Este guia é um resumo para orientar o trabalho do NDE e não substitui a leitura do texto oficial da Resolução, publicado no Diário Oficial da União de 20 de outubro de 2017, Seção 1, p. 30.</p>
+      </template>
 <input type="file" id="hiddenFilePick" accept=".json,.csv,application/json,text/csv" hidden>
 
-<script src="assets/js/exemplo.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/exemplo.js?v=__BUILD__"></script>
+<script src="assets/js/app.js?v=__BUILD__"></script>
 </body>
 </html>

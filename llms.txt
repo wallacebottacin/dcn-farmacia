@@ -24,10 +24,12 @@ Idioma: português do Brasil.
 
 ## Recursos
 
+- PPC modelo conforme a DCN, com Farmacoterapia I e II, Farmácia Clínica e Cuidado Farmacêutico, Semiologia e Propedêutica Aplicada à Farmácia Clínica, Saúde Digital e Inteligência Artificial Aplicada às Ciências Farmacêuticas.
+
 - Matriz curricular por períodos, banco de eletivas e optativas, trilhas formativas.
 - Grafo de pré-requisitos (caminho formativo) com foco por competência ou área.
 - Painel de conformidade, pendências por disciplina, versões datadas do PPC.
-- Relatório para o NDE (impressão ou PDF), planilha para Excel, arquivo do PPC (.json) para compartilhar.
+- Relatório para o NDE (impressão ou PDF), planilha para Excel, arquivo do PPC em planilha .csv (abre no Excel) para compartilhar.
 - Funciona offline após o primeiro acesso (PWA).
 
 ## Como citar
@@ -39,7 +41,8 @@ BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Proje
 - [Lab Coral, laboratório responsável](https://labcoral.org/)
 
 - [Aplicação e guia da DCN](https://wallacebottacin.github.io/dcn-farmacia/)
-- [Guia da DCN artigo por artigo](https://wallacebottacin.github.io/dcn-farmacia/#guia)
+- [Guia das Diretrizes Curriculares Nacionais de Farmácia, artigo por artigo](https://wallacebottacin.github.io/dcn-farmacia/guia/)
+- [Texto completo do guia, em formato simples para IA](https://wallacebottacin.github.io/dcn-farmacia/llms-full.txt)
 - [Perguntas frequentes](https://wallacebottacin.github.io/dcn-farmacia/#perguntas)
 - [Código-fonte e documentação](https://github.com/wallacebottacin/dcn-farmacia)
 - [Arquivo de citação (CITATION.cff)](https://github.com/wallacebottacin/dcn-farmacia/blob/main/CITATION.cff)

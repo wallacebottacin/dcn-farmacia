@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://wallacebottacin.github.io/dcn-farmacia/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <image:image><image:loc>https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://wallacebottacin.github.io/dcn-farmacia/llms.txt</loc>
+    <loc>https://wallacebottacin.github.io/dcn-farmacia/guia/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <image:image><image:loc>https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png</image:loc></image:image>
   </url>
 </urlset>

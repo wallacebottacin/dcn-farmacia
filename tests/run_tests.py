@@ -58,7 +58,20 @@ def main():
         check('imagens com alt', pg.evaluate("[...document.images].every(i=>i.hasAttribute('alt'))"))
         txt = pg.evaluate('document.body.innerText')
         check('sem travessões na página inicial', '\u2014' not in txt and '\u2013' not in txt)
-        for f in ['robots.txt', 'sitemap.xml', 'llms.txt', 'manifest.webmanifest', 'sw.js', 'assets/img/og-image.png', 'CITATION.cff']:
+        # Página do guia (SEO): título, canonical, H1 único, conteúdo e sem travessões
+        pg.goto(f'http://127.0.0.1:{PORT}/guia/')
+        check('guia: título com "Diretrizes Curriculares Nacionais de Farmácia"', 'Diretrizes Curriculares Nacionais de Farmácia' in pg.title())
+        check('guia: canonical próprio', pg.get_attribute('link[rel=canonical]', 'href').endswith('/guia/'))
+        check('guia: um único H1', pg.locator('h1').count() == 1)
+        check('guia: estilos carregados', pg.evaluate("getComputedStyle(document.querySelector('.lp-brand')).display") == 'flex')
+        gt = pg.evaluate('document.body.innerText')
+        check('guia: sem travessões', '\u2014' not in gt and '\u2013' not in gt)
+        check('guia: cobre o Art. 8º', 'Farmácia Universitária' in gt and '60%' in gt)
+        gdesc = pg.get_attribute('meta[name=description]', 'content')
+        check('guia: description entre 70 e 170 caracteres', 70 <= len(gdesc) <= 170, len(gdesc))
+        pg.goto(f'http://127.0.0.1:{PORT}/')
+        check('título da página inicial com até 70 caracteres', len(pg.title()) <= 70, len(pg.title()))
+        for f in ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'guia/', 'manifest.webmanifest', 'sw.js', 'assets/img/og-image.png', 'CITATION.cff']:
             r = pg.request.get(f'http://127.0.0.1:{PORT}/{f}')
             check(f'arquivo publicado: {f}', r.ok)
         ext = pg.evaluate("performance.getEntriesByType('resource').map(r=>r.name).filter(u=>!u.startsWith(location.origin))")

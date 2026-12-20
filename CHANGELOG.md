@@ -2,6 +2,14 @@
 
 O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### SEO e descoberta
+- Página própria e indexável para o guia das Diretrizes Curriculares Nacionais de Farmácia (/guia/), com sumário, referências e dados estruturados de artigo e trilha de navegação.
+- Título, descrição, dados estruturados (WebSite, WebPage, SoftwareApplication, Legislation, FAQ, HowTo) e sitemap com imagens revisados.
+- llms-full.txt com o texto integral do guia para assistentes de IA; chave IndexNow para avisar Bing e Yandex.
+- Página e estilos com a mesma identificação de versão a cada publicação, evitando a mistura de arquivos antigos e novos em cache.
+
 ## [1.1.0] - 2026-12-20
 
 ### Mudado

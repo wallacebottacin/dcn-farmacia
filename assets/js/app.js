@@ -1482,8 +1482,9 @@ ${pend.length?`<ul>${pend.map(x=>`<li><strong>${esc(x.c.name)}</strong>: ${esc(x
 function renderGuide(){
   const root=document.getElementById('guideContent');if(!root)return;
   if(root.dataset.ready)return;
-  const src=document.getElementById('guiaDcn');
-  root.innerHTML=src?src.innerHTML:'<p>Guia indisponível.</p>';
+  const tpl=document.getElementById('guiaTpl');
+  root.innerHTML=tpl?tpl.innerHTML:'<p>Guia indisponível.</p>';
+  root.insertAdjacentHTML('beforeend','<p><a href="guia/" target="_blank" rel="noopener">Abrir o guia em página própria (para compartilhar ou imprimir)</a></p>');
   root.dataset.ready='1';
 }
 
