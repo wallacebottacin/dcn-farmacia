@@ -43,7 +43,7 @@ Para usar sem internet ou em um servidor próprio, baixe este repositório e abr
 
 ## Como citar
 
-> BOTTACIN, Wallace Entringer. **DCN Farmácia**: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+> BOTTACIN, Wallace Entringer. **DCN Farmácia**: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
 
 O arquivo [`CITATION.cff`](CITATION.cff) permite gerar a citação em APA e BibTeX pelo botão "Cite this repository" do GitHub.
 
@@ -63,8 +63,10 @@ python tests/run_tests.py            # testes automatizados
 
 Veja [`CONTRIBUTING.md`](CONTRIBUTING.md) e o [histórico de versões](CHANGELOG.md).
 
-## Autoria
+## Autoria e realização
 
-Prof. Dr. Wallace Entringer Bottacin · Departamento de Ciências Farmacêuticas · Universidade Federal de Pernambuco (UFPE).
+<a href="https://labcoral.org/"><img src="assets/img/labcoral.svg" alt="Lab Coral" width="90"></a>
+
+Prof. Dr. Wallace Entringer Bottacin · [Lab Coral](https://labcoral.org/), Laboratório de Saúde Digital e IA Aplicada à Clínica · Departamento de Ciências Farmacêuticas · Universidade Federal de Pernambuco (UFPE).
 
 Ferramenta independente de apoio ao NDE, sem vínculo oficial com o Ministério da Educação ou o Conselho Nacional de Educação. Não substitui a leitura do texto oficial da Resolução.

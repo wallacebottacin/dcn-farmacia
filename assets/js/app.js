@@ -1456,7 +1456,7 @@ ${matriz}${bank}
 ${S.trails.length?`<h2 class="rep-h2">Trilhas formativas</h2><ul>${trails}</ul>`:''}
 <h2 class="rep-h2">Pendências registradas (${pend.length})</h2>
 ${pend.length?`<ul>${pend.map(x=>`<li><strong>${esc(x.c.name)}</strong>: ${esc(x.p.text)} <span class="rep-muted">(${fmtDateTime(x.p.ts)})</span></li>`).join('')}</ul>`:'<p class="rep-muted">Nenhuma pendência em aberto.</p>'}
-<footer class="rep-foot">Gerado com ${esc(APP.nome)} v${esc(APP.versao)} (${esc(APP.url)}). ${esc(CREDITS.citacao)}</footer>
+<footer class="rep-foot"><img src="assets/img/labcoral.svg" alt="Lab Coral" width="30" height="24" style="vertical-align:middle;margin-right:6px">Gerado com ${esc(APP.nome)} v${esc(APP.versao)} (${esc(APP.url)}). ${esc(CREDITS.citacao)}</footer>
 </article>`;
 }
 
@@ -2519,6 +2519,7 @@ function openAbout(){
 </div>
 <p style="font-size:14px;line-height:1.65;color:var(--sub)">${esc(APP.descricao)}</p>
 <div class="msep"></div>
+<a href="https://labcoral.org/" target="_blank" rel="noopener" class="about-lc"><img src="assets/img/labcoral.svg" alt="" width="54" height="44"><span><strong>Realização: Lab Coral</strong><br>Laboratório de Saúde Digital e IA Aplicada à Clínica · DCFAR · UFPE · labcoral.org</span></a>
 <p style="font-size:13px;line-height:1.65;color:var(--sub)">${esc(CREDITS.texto)}</p>
 <h4 class="about-h">Como citar</h4>
 <p class="about-cite" id="aboutCite">${esc(CREDITS.citacao)}</p>

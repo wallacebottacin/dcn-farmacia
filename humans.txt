@@ -1,5 +1,6 @@
 /* TEAM */
 Autor e mantenedor: Prof. Dr. Wallace Entringer Bottacin
+Laboratório: Lab Coral · Laboratório de Saúde Digital e IA Aplicada à Clínica (https://labcoral.org)
 Instituição: Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco (UFPE)
 Local: Recife, Pernambuco, Brasil
 GitHub: https://github.com/wallacebottacin

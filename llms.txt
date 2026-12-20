@@ -2,7 +2,7 @@
 
 > Ferramenta web gratuita e de código aberto (GPL-3.0) para Núcleos Docentes Estruturantes (NDE) adequarem o Projeto Pedagógico do Curso (PPC) de Farmácia às Diretrizes Curriculares Nacionais instituídas pela Resolução CNE/CES nº 6, de 19 de outubro de 2017. Funciona no navegador, sem cadastro e sem envio de dados.
 
-Autor: Prof. Dr. Wallace Entringer Bottacin, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco (UFPE).
+Autor: Prof. Dr. Wallace Entringer Bottacin, Lab Coral (Laboratório de Saúde Digital e IA Aplicada à Clínica, https://labcoral.org), Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco (UFPE).
 Endereço: https://wallacebottacin.github.io/dcn-farmacia/
 Código-fonte: https://github.com/wallacebottacin/dcn-farmacia
 Idioma: português do Brasil.
@@ -31,9 +31,11 @@ Idioma: português do Brasil.
 
 ## Como citar
 
-BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
 
 ## Links
+
+- [Lab Coral, laboratório responsável](https://labcoral.org/)
 
 - [Aplicação e guia da DCN](https://wallacebottacin.github.io/dcn-farmacia/)
 - [Guia da DCN artigo por artigo](https://wallacebottacin.github.io/dcn-farmacia/#guia)
