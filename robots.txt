@@ -1,5 +1,11 @@
-# DCN Farmácia · conteúdo público, indexação e uso por assistentes de IA permitidos
+# DCN Farmácia · conteúdo público; indexação e uso por assistentes de IA permitidos
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
 Allow: /
 
 User-agent: GPTBot

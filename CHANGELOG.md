@@ -2,6 +2,11 @@
 
 O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado] · 2026-12-20
+- Rodapé padronizado com registro no INPI, nível de maturidade tecnológica (TRL 9), DOI e e-mail institucional para parcerias, colaborações e relato de problemas.
+- Política de privacidade e termos de uso e isenção de responsabilidade.
+- SEO: imagem de compartilhamento, cartões sociais, dados estruturados com DOI e registro no INPI, sitemap e robots atualizados.
+
 ## [Não lançado]
 
 ### Novo
