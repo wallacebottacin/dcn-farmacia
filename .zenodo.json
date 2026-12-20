@@ -1,0 +1,18 @@
+{
+  "title": "DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017)",
+  "upload_type": "software",
+  "description": "<p>Ferramenta web gratuita e de código aberto para Núcleos Docentes Estruturantes (NDE) adequarem o Projeto Pedagógico do Curso (PPC) de Farmácia às Diretrizes Curriculares Nacionais instituídas pela Resolução CNE/CES nº 6/2017. Verifica a carga horária referencial, a distribuição nos eixos Cuidado em Saúde (50%), Tecnologia e Inovação em Saúde (40%) e Gestão em Saúde (10%), o mínimo de 50% em Ciências Farmacêuticas, o estágio (20%, início até o 3º semestre e cenários 60/30/10), as atividades complementares (até 3%) e a cobertura das competências do egresso, e gera relatório para o NDE. Desenvolvida no Lab Coral (Laboratório de Saúde Digital e IA Aplicada à Clínica), Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco.</p><p>Aplicação: https://wallacebottacin.github.io/dcn-farmacia/</p>",
+  "creators": [
+    {
+      "name": "Bottacin, Wallace Entringer",
+      "affiliation": "Lab Coral, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco"
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "language": "por",
+  "keywords": ["Diretrizes Curriculares Nacionais", "Farmácia", "Projeto Pedagógico do Curso", "Núcleo Docente Estruturante", "currículo", "educação farmacêutica", "pharmacy education", "curriculum mapping", "saúde digital"],
+  "related_identifiers": [
+    {"identifier": "https://wallacebottacin.github.io/dcn-farmacia/", "relation": "isDocumentedBy", "resource_type": "software"},
+    {"identifier": "https://labcoral.org/", "relation": "isPartOf", "resource_type": "other"}
+  ]
+}

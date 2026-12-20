@@ -88,6 +88,14 @@ def main():
         semi = pg.evaluate("parseCsv(toCsv()).map(r=>r.map(c=>/[;\"\\n]/.test(c)?'\"'+c.replaceAll('\"','\"\"')+'\"':c).join(';')).join('\\r\\n')")
         pg.evaluate("t=>importText(t,'x.csv')", semi)
         check('CSV com ponto e vírgula (Excel pt-BR) é aceito', pg.evaluate(sig) == before)
+        comma = pg.evaluate("parseCsv(toCsv()).map(r=>r.map(c=>/[,\"\\n]/.test(c)?'\"'+c.replaceAll('\"','\"\"')+'\"':c).join(',')).join('\\n')")
+        pg.evaluate("t=>importText(t,'x.csv')", comma)
+        check('CSV com vírgula (Gestor PPC antigo) é aceito', pg.evaluate(sig) == before)
+        br = pg.evaluate("toCsv().replace(/2026-12-20/g,'20/12/2026')")
+        pg.evaluate("t=>importText(t,'x.csv')", br)
+        check('data DD/MM/AAAA reformatada pelo Excel é reconhecida', pg.evaluate('S.course.versionDate') == '2026-12-20')
+        check('arquivo do PPC usa ponto e vírgula', pg.evaluate("toCsv().split('\\n')[0].includes(';')"))
+        check('PPC modelo traz as disciplinas estratégicas', pg.evaluate("""['Farmacoterapia I','Farmacoterapia II','Farmácia Clínica e Cuidado Farmacêutico','Semiologia e Propedêutica Aplicada à Farmácia Clínica','Saúde Digital','Inteligência Artificial Aplicada às Ciências Farmacêuticas'].every(n=>allCourses().some(c=>c.name===n))"""))
 
         # 4. Arquivo inválido não substitui o trabalho
         n0 = pg.evaluate('allCourses().length')

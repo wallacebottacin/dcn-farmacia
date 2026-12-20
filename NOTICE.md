@@ -17,7 +17,7 @@ Conforme a seção 7(b) da GPLv3, este programa é distribuído com o seguinte t
 
 ## Como citar
 
-> BOTTACIN, Wallace Entringer. **DCN Farmácia**: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+> BOTTACIN, Wallace Entringer. **DCN Farmácia**: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
 
 ## Registro
 

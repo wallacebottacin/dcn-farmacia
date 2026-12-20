@@ -2,6 +2,15 @@
 
 O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-12-20
+
+### Mudado
+- Identidade visual harmonizada com o Lab Coral (labcoral.org): mesmas fontes (Instrument Serif, Inter e JetBrains Mono) e paleta-base, com créditos e logotipo do laboratório.
+- O arquivo do PPC passa a ser uma planilha .csv (ponto e vírgula, UTF-8), que abre no Excel em português e volta a abrir na ferramenta, inclusive depois de salva pelo Excel (datas, vírgula decimal e codificação Windows-1252 são reconhecidas). Arquivos .json continuam aceitos.
+- O ponto de partida recomendado é o PPC modelo, que inclui Farmacoterapia I e II, Farmácia Clínica e Cuidado Farmacêutico, Semiologia e Propedêutica Aplicada à Farmácia Clínica, Saúde Digital e Inteligência Artificial Aplicada às Ciências Farmacêuticas.
+- Estágio exibe o cenário de prática (Art. 8º, § 3º) no lugar do eixo, e o painel explica que ele segue regra própria, fora da distribuição 50/40/10 (Art. 7º, § 2º).
+- Metadados para o Zenodo (.zenodo.json) e DOI.
+
 ## [1.0.0] - 2026-12-20
 
 Primeira versão pública, derivada do Gestor PPC (uso interno, v11.9).
@@ -12,7 +21,7 @@ Primeira versão pública, derivada do Gestor PPC (uso interno, v11.9).
 - Painel de conformidade com verificações automáticas (Arts. 5º a 10) e checklist documental do NDE (Arts. 8º e 11 a 21), cada item com o dispositivo que o fundamenta.
 - Cenário de prática do estágio e verificação da distribuição 60/30/10, do mínimo de 20% e do início até o 3º semestre (Art. 8º).
 - Guia de primeiros passos e ajudas contextuais com a justificativa de cada campo.
-- PPC de exemplo (curso fictício) para explorar a ferramenta.
+- PPC de exemplo para explorar a ferramenta.
 - Relatório para o NDE pronto para imprimir ou salvar em PDF.
 - Arquivo do PPC em formato .json, sincronização automática com o arquivo (Chrome e Edge) e planilha de disciplinas para Excel.
 - Funcionamento offline (PWA), fontes locais e nenhuma requisição a serviços de terceiros.

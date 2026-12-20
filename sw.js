@@ -5,7 +5,7 @@ const CACHE='dcnfarmacia-__BUILD__';
 const ASSETS=['./','index.html','assets/css/app.css','assets/js/app.js','assets/js/exemplo.js','assets/img/icon.svg','assets/img/labcoral.svg',
   'assets/img/icon-192.png','assets/img/icon-512.png','manifest.webmanifest',
   'assets/fonts/inter-latin-400-normal.woff2','assets/fonts/inter-latin-500-normal.woff2','assets/fonts/inter-latin-600-normal.woff2','assets/fonts/inter-latin-700-normal.woff2',
-  'assets/fonts/lora-latin-400-normal.woff2','assets/fonts/lora-latin-500-normal.woff2','assets/fonts/lora-latin-600-normal.woff2','assets/fonts/lora-latin-400-italic.woff2'];
+  'assets/fonts/instrument-serif-latin-400-normal.woff2','assets/fonts/instrument-serif-latin-400-italic.woff2','assets/fonts/jetbrains-mono-latin-400-normal.woff2','assets/fonts/inter-latin-300-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dcnfarmacia-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{

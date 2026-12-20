@@ -18,7 +18,7 @@
 <meta name="author" content="Wallace Entringer Bottacin">
 <meta name="application-name" content="DCN Farmácia">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#2a5472">
+<meta name="theme-color" content="#0b2e38">
 <link rel="canonical" href="https://wallacebottacin.github.io/dcn-farmacia/">
 <link rel="alternate" hreflang="pt-BR" href="https://wallacebottacin.github.io/dcn-farmacia/">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
@@ -58,7 +58,7 @@
       "applicationSubCategory":"Gestão curricular",
       "operatingSystem":"Qualquer sistema com navegador moderno (Chrome, Edge, Firefox, Safari)",
       "browserRequirements":"Requer JavaScript. Funciona offline após o primeiro acesso.",
-      "softwareVersion":"1.0.0",
+      "softwareVersion":"1.1.0",
       "datePublished":"2026-12-20",
       "inLanguage":"pt-BR",
       "isAccessibleForFree":true,
@@ -114,8 +114,8 @@
         {"@type":"Question","name":"Quanto do curso deve ser de Ciências Farmacêuticas?","acceptedAnswer":{"@type":"Answer","text":"O Art. 7º, § 3º, determina que os conteúdos de Ciências Farmacêuticas correspondam a no mínimo 50% da carga horária do curso, excluído o estágio curricular obrigatório."}},
         {"@type":"Question","name":"Qual é o limite das atividades complementares?","acceptedAnswer":{"@type":"Answer","text":"Pelo Art. 10, § 2º, as atividades complementares devem corresponder a no máximo 3% da carga horária total do curso e ser validadas por Comissão de Docentes."}},
         {"@type":"Question","name":"Meus dados ficam salvos onde?","acceptedAnswer":{"@type":"Answer","text":"No próprio navegador e nos arquivos que você baixar. A ferramenta não tem servidor nem cadastro e não envia dados pela internet."}},
-        {"@type":"Question","name":"Como compartilhar o PPC com os membros do NDE?","acceptedAnswer":{"@type":"Answer","text":"Baixe o arquivo do PPC (.json) pelo menu Arquivo e envie aos colegas. Eles abrem o mesmo arquivo em Arquivo, Abrir. Também é possível exportar uma planilha para o Excel e um relatório em PDF."}},
-        {"@type":"Question","name":"Como citar o DCN Farmácia?","acceptedAnswer":{"@type":"Answer","text":"BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/."}}
+        {"@type":"Question","name":"Como compartilhar o PPC com os membros do NDE?","acceptedAnswer":{"@type":"Answer","text":"Baixe o arquivo do PPC pelo menu Arquivo: é uma planilha .csv que abre no Excel. Envie aos colegas, que a abrem em Arquivo, Abrir. Também é possível gerar um relatório em PDF."}},
+        {"@type":"Question","name":"Como citar o DCN Farmácia?","acceptedAnswer":{"@type":"Answer","text":"BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/."}}
       ]
     },
     {
@@ -137,7 +137,7 @@
 /* Identificação e créditos do programa (exibidos no rodapé, no "Sobre" e no relatório) */
 const APP={
   nome:'DCN Farmácia',
-  versao:'1.0.0',
+  versao:'1.1.0',
   data:'2026-12-20',
   url:'https://wallacebottacin.github.io/dcn-farmacia/',
   repo:'https://github.com/wallacebottacin/dcn-farmacia',
@@ -145,12 +145,12 @@ const APP={
 };
 const CREDITS={
   texto:'Desenvolvido por Prof. Dr. Wallace Entringer Bottacin · Lab Coral, Laboratório de Saúde Digital e IA Aplicada à Clínica (labcoral.org) · Departamento de Ciências Farmacêuticas · Universidade Federal de Pernambuco (UFPE).',
-  citacao:'BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.'
+  citacao:'BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.'
 };
 Object.freeze(APP);Object.freeze(CREDITS);
 </script>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/lora-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
@@ -160,7 +160,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
 <!-- ══ PÁGINA INICIAL ═══════════════════════════════════════ -->
 <div id="startScreen" class="lp">
   <header class="lp-nav">
-    <a class="lp-brand" href="./"><img src="assets/img/icon.svg" alt="" width="36" height="36">DCN Farmácia</a>
+    <a class="lp-brand" href="./"><img src="assets/img/icon.svg" alt="" width="38" height="38"><span class="wm">DCN Farmácia</span><span class="sub"><i>por</i>Lab Coral · UFPE</span></a>
     <nav class="lp-links" aria-label="Seções da página">
       <a href="#como-funciona">Como funciona</a>
       <a href="#guia">Guia da DCN</a>
@@ -186,24 +186,24 @@ Object.freeze(APP);Object.freeze(CREDITS);
       <div class="lp-card">
         <h2>Comece agora</h2>
         <div class="start-btns">
-          <button class="start-btn primary" data-act="new" type="button">
+          <button class="start-btn primary" data-act="example" type="button">
             <span class="start-btn-ico" aria-hidden="true">✦</span>
-            <span><strong>Criar um PPC em branco</strong><span>10 períodos e metas iniciais já conforme a DCN.</span></span>
+            <span><strong>Começar pelo PPC modelo</strong><span>Matriz completa conforme a DCN, pronta para adaptar à sua instituição.</span></span>
           </button>
-          <button class="start-btn" data-act="example" type="button">
-            <span class="start-btn-ico" aria-hidden="true">🔎</span>
-            <span><strong>Explorar um PPC de exemplo</strong><span>Curso fictício completo para conhecer a ferramenta.</span></span>
+          <button class="start-btn" data-act="new" type="button">
+            <span class="start-btn-ico" aria-hidden="true">＋</span>
+            <span><strong>Criar um PPC em branco</strong><span>10 períodos vazios e metas iniciais conforme a DCN.</span></span>
           </button>
           <button class="start-btn" data-act="open" type="button">
             <span class="start-btn-ico" aria-hidden="true">📂</span>
-            <span><strong>Abrir um arquivo</strong><span>Arquivo do PPC (.json) ou CSV do antigo Gestor PPC.</span></span>
+            <span><strong>Abrir um arquivo</strong><span>Planilha .csv do PPC, inclusive do antigo Gestor PPC.</span></span>
           </button>
           <button class="start-btn" data-act="continue" id="btnContinue" type="button" hidden>
             <span class="start-btn-ico" aria-hidden="true">↺</span>
             <span><strong>Continuar de onde parei</strong><span id="btnContinueInfo">Retoma o PPC salvo neste navegador.</span></span>
           </button>
         </div>
-        <p class="start-foot">Seu trabalho é salvo automaticamente neste navegador. Versão <span data-app-version>1.0.0</span>.</p>
+        <p class="start-foot">Seu trabalho é salvo automaticamente neste navegador. Versão <span data-app-version>1.1.0</span>.</p>
       </div>
     </section>
 
@@ -216,6 +216,8 @@ Object.freeze(APP);Object.freeze(CREDITS);
         <div class="lp-feat"><h3>🏥 Estágio curricular</h3><p>Mínimo de 20% da CH total, início até o 3º semestre e distribuição nos cenários de prática 60% / 30% / 10% (Art. 8º).</p></div>
         <div class="lp-feat"><h3>🎯 Competências do egresso</h3><p>Mapa das competências dos três eixos (Art. 5º) por disciplina, com níveis de Bloom, mostrando competências órfãs e as que nunca chegam ao domínio.</p></div>
         <div class="lp-feat"><h3>🌿 Caminho formativo</h3><p>Grafo interativo de pré-requisitos por período, com foco em uma competência, área de conhecimento ou trilha de eletivas.</p></div>
+        <div class="lp-feat"><h3>🧩 PPC modelo para começar</h3><p>Uma matriz completa e conforme a DCN, com disciplinas estratégicas para a formação clínica e digital: Farmacoterapia I e II, Farmácia Clínica e Cuidado Farmacêutico, Semiologia e Propedêutica Aplicada à Farmácia Clínica, Saúde Digital e Inteligência Artificial Aplicada às Ciências Farmacêuticas.</p></div>
+        <div class="lp-feat"><h3>📊 Planilha que abre no Excel</h3><p>O arquivo do PPC é uma planilha .csv: abre no Excel, pode ser enviada por e-mail aos colegas do NDE e volta a ser aberta na ferramenta, mesmo depois de ajustada.</p></div>
         <div class="lp-feat"><h3>📄 Relatório para o NDE</h3><p>Relatório de adequação pronto para imprimir ou salvar em PDF, com matriz, indicadores, checklist documental e pendências.</p></div>
       </div>
     </div></section>
@@ -295,7 +297,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
       <div class="faq">
         <details><summary>O DCN Farmácia é gratuito? Preciso me cadastrar?</summary><p>É gratuito, de código aberto e não exige cadastro. Basta abrir a página e começar.</p></details>
         <details><summary>Onde ficam os dados do meu PPC?</summary><p>Apenas no seu navegador e nos arquivos que você baixar. A ferramenta não tem servidor, não usa rastreadores e não envia informações pela internet. Por isso, baixe o arquivo do PPC regularmente: ele é a cópia de segurança do seu trabalho.</p></details>
-        <details><summary>Como trabalhar em conjunto com o NDE?</summary><p>Use Arquivo › Baixar arquivo do PPC e envie o arquivo .json aos colegas, que o abrem em Arquivo › Abrir. Para reuniões, o relatório em PDF e a planilha para Excel ajudam a discutir a matriz. Registre uma nova versão datada a cada rodada de alterações para manter o histórico das deliberações.</p></details>
+        <details><summary>Como trabalhar em conjunto com o NDE?</summary><p>Use Arquivo › Baixar arquivo do PPC. É uma planilha .csv, que abre no Excel; envie aos colegas, que a abrem em Arquivo › Abrir. Se alguém ajustar a planilha no Excel e salvar, ela continua abrindo na ferramenta. Para reuniões, o relatório em PDF e a planilha para Excel ajudam a discutir a matriz. Registre uma nova versão datada a cada rodada de alterações para manter o histórico das deliberações.</p></details>
         <details><summary>Como o percentual dos eixos é calculado?</summary><p>A carga horária das disciplinas de cada eixo é dividida pela soma da carga horária das disciplinas com eixo definido, sem estágio, ACEx e atividades complementares, como manda o Art. 7º, § 2º. Disciplinas sem eixo não entram no cálculo e aparecem sinalizadas no painel.</p></details>
         <details><summary>E se a extensão estiver dentro das disciplinas?</summary><p>Cadastre a parte extensionista como um componente do tipo ACEx com a carga horária correspondente. Assim ela é contada na verificação dos 10% sem distorcer a distribuição dos eixos.</p></details>
         <details><summary>Em quais navegadores funciona? Funciona sem internet?</summary><p>Funciona em navegadores atuais (Chrome, Edge, Firefox e Safari), no computador e no tablet. Depois do primeiro acesso, abre mesmo sem internet. No Chrome e no Edge é possível manter um arquivo sincronizado no computador; nos demais navegadores, o arquivo é baixado quando você pede.</p></details>
@@ -318,7 +320,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
     <section class="lp-sec alt" id="citar" aria-labelledby="citarTit"><div class="lp-in">
       <h2 class="lp-h2" id="citarTit">Como citar</h2>
       <p class="lp-sub">Se o DCN Farmácia apoiou o trabalho do seu NDE, uma pesquisa ou uma publicação, cite a ferramenta. A citação é a forma de reconhecer e de manter o projeto vivo.</p>
-      <div class="cite-box">BOTTACIN, Wallace Entringer. <strong>DCN Farmácia</strong>: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.</div>
+      <div class="cite-box">BOTTACIN, Wallace Entringer. <strong>DCN Farmácia</strong>: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.</div>
       <p class="lp-sub" style="margin-top:14px;margin-bottom:0">O repositório traz o arquivo <a href="https://github.com/wallacebottacin/dcn-farmacia/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a>, que o GitHub converte para APA e BibTeX.</p>
     </div></section>
   </main>
@@ -346,9 +348,8 @@ Object.freeze(APP);Object.freeze(CREDITS);
           <button class="btn btn-sm" data-act="open" role="menuitem">📂 Abrir arquivo…</button>
           <div class="menu-sep"></div>
           <button class="btn btn-sm" data-act="link" role="menuitem">💾 Salvar no computador</button>
-          <button class="btn btn-sm btn-p" data-act="download" role="menuitem">⬇ Baixar arquivo do PPC (.json)</button>
-          <button class="btn btn-sm" data-act="sheet" role="menuitem">📊 Exportar planilha para Excel</button>
-          <button class="btn btn-sm" data-act="csv" role="menuitem">🧾 Exportar CSV completo</button>
+          <button class="btn btn-sm btn-p" data-act="download" role="menuitem">⬇ Baixar arquivo do PPC (.csv, abre no Excel)</button>
+          <button class="btn btn-sm" data-act="sheet" role="menuitem">📊 Planilha resumida das disciplinas</button>
           <div class="menu-sep"></div>
           <button class="btn btn-sm" data-act="version" role="menuitem">🗓 Registrar nova versão de hoje</button>
           <button class="btn btn-sm" data-act="report" role="menuitem">🖨 Relatório para o NDE</button>

@@ -6,7 +6,7 @@
 
 [![Testar e publicar](https://github.com/wallacebottacin/dcn-farmacia/actions/workflows/pages.yml/badge.svg)](https://github.com/wallacebottacin/dcn-farmacia/actions/workflows/pages.yml)
 ![Licença GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-2a5472)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1.0-2a5472)
 
 O DCN Farmácia ajuda o Núcleo Docente Estruturante (NDE) a montar a matriz curricular e mostra, enquanto o trabalho avança, se o curso cumpre a Resolução. Cada verificação cita o artigo que a fundamenta.
 
@@ -27,7 +27,7 @@ O DCN Farmácia ajuda o Núcleo Docente Estruturante (NDE) a montar a matriz cur
 | Extensão com no mínimo 10% (norma complementar) | Res. CNE/CES nº 7/2018 |
 | Checklist documental: Farmácia Universitária, SUS, preceptoria, metodologias ativas, coordenação, colegiado, TICs e outros | Arts. 8º e 11 a 21 |
 
-Também oferece grafo de pré-requisitos (caminho formativo), trilhas de eletivas, pendências por disciplina, versões datadas do PPC, relatório para o NDE em PDF, planilha para Excel e um PPC de exemplo para explorar.
+Também oferece grafo de pré-requisitos (caminho formativo), trilhas de eletivas, pendências por disciplina, versões datadas do PPC, relatório para o NDE em PDF, planilha para Excel e um PPC modelo para começar o trabalho, com Farmacoterapia I e II, Farmácia Clínica e Cuidado Farmacêutico, Semiologia e Propedêutica Aplicada à Farmácia Clínica, Saúde Digital e Inteligência Artificial Aplicada às Ciências Farmacêuticas.
 
 ## Privacidade
 
@@ -35,15 +35,15 @@ Aplicação estática executada inteiramente no navegador: sem servidor, sem cad
 
 ## Como usar
 
-1. Acesse https://wallacebottacin.github.io/dcn-farmacia/ e escolha **Criar um PPC em branco** ou **Explorar um PPC de exemplo**.
+1. Acesse https://wallacebottacin.github.io/dcn-farmacia/ e escolha **Começar pelo PPC modelo** (recomendado) ou **Criar um PPC em branco**.
 2. Siga o guia de primeiros passos.
-3. Para compartilhar com o NDE, use **Arquivo › Baixar arquivo do PPC** (.json); os colegas abrem o arquivo em **Arquivo › Abrir**.
+3. Para compartilhar com o NDE, use **Arquivo › Baixar arquivo do PPC**: uma planilha .csv que abre no Excel; os colegas a abrem em **Arquivo › Abrir**.
 
 Para usar sem internet ou em um servidor próprio, baixe este repositório e abra `index.html` no navegador (ou sirva a pasta em qualquer servidor web estático).
 
 ## Como citar
 
-> BOTTACIN, Wallace Entringer. **DCN Farmácia**: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.0.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+> BOTTACIN, Wallace Entringer. **DCN Farmácia**: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
 
 O arquivo [`CITATION.cff`](CITATION.cff) permite gerar a citação em APA e BibTeX pelo botão "Cite this repository" do GitHub.
 

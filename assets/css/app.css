@@ -1,19 +1,19 @@
 /* DCN Farmácia · folha de estilos
    Copyright (C) 2025-2026 Wallace Entringer Bottacin · GPL-3.0-or-later (ver LICENSE e NOTICE.md)
-   Fontes Inter e Lora: SIL Open Font License 1.1 (ver assets/fonts). */
+   Fontes Inter, Instrument Serif e JetBrains Mono (identidade do Lab Coral): SIL Open Font License 1.1 (ver assets/fonts). */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/inter-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/lora-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/lora-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/lora-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/lora-latin-400-italic.woff2) format('woff2')}
 /* ══ TOKENS ════════════════════════════════════════════════ */
 :root{
-  --bg:#f0ebe3; --sf:#fff; --sf2:#faf7f3; --sf3:#f2ece4;
-  --bd:#e4ddd4; --bd2:#cdc4b8;
-  --ink:#1c1208; --sub:#3d2e1e; --muted:#8a7560; --faint:#b5a898;
+  --bg:#f5f4f2; --sf:#fff; --sf2:#fafaf8; --sf3:#f0efec;
+  --bd:#e7e4df; --bd2:#d3cfc8;
+  --ink:#111418; --sub:#2a2e33; --muted:#5d6166; --faint:#9a9ea3;
 
   /* Axis · elegant, warm */
   --cs:#2a7264;   --cs-bg:#edf7f4; --cs-bd:#9ecfc6; --cs-dk:#1d5049;
@@ -24,17 +24,19 @@
   --ok:#2a7264; --ok-bg:#edf7f4;
   --warn:#906814; --warn-bg:#fdf9e8;
   --err:#9b3927; --err-bg:#faf1ee;
-  --info:#2a5472; --info-bg:#edf4f8;
+  --info:#103f4c; --info-bg:#e9f1f2;
 
   /* Brand (header/accent) */
-  --brand:#2a5472; --brand-d:#1c3a52; --brand-l:#edf4f8;
+  --brand:#0b2e38; --brand-d:#061d24; --brand-l:#e9f1f2;
+  /* Identidade Lab Coral (labcoral.org) */
+  --coral:#e05a43; --coral-t:#b23f2b; --deep2:#103f4c;
 
   /* Type left-border colors */
-  --c-obr:#2a5472; --c-est:#906814; --c-ele:#6b3d82;
+  --c-obr:#103f4c; --c-est:#906814; --c-ele:#6b3d82;
   --c-opt:#6a7860; --c-acex:#2a7264; --c-atv:#7a4a2d;
 
   /* Period palette · muted, distinct */
-  --p0:#2a5472;--p1:#2a7264;--p2:#6b3d82;--p3:#906814;
+  --p0:#103f4c;--p1:#2a7264;--p2:#6b3d82;--p3:#906814;
   --p4:#9b3927;--p5:#4a6b3a;--p6:#2a4a72;--p7:#724a2a;
   --p8:#3d6b5a;--p9:#5a3d72;--p10:#6b5a2a;--p11:#4a2a5a;
 
@@ -43,8 +45,8 @@
   --sh:0 2px 8px rgba(28,18,8,.07);
   --sh-md:0 6px 20px rgba(28,18,8,.11);
   --sh-lg:0 14px 40px rgba(28,18,8,.15);
-  --mono:'SF Mono','Fira Mono','Courier New',monospace;
-  --serif:'Lora','Georgia',serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -159,7 +161,7 @@ input[type="file"]{display:none}
   background:var(--sf);color:var(--ink);font-size:15px;width:100%;
   transition:border-color .13s,box-shadow .13s}
 .fi:focus,.fs:focus,.fta:focus{outline:none;border-color:var(--brand);
-  box-shadow:0 0 0 3px rgba(42,84,114,.1)}
+  box-shadow:0 0 0 3px rgba(16,63,76,.1)}
 .fi:disabled,.fs:disabled{background:var(--sf3);color:var(--faint);cursor:not-allowed}
 .fta{min-height:80px;resize:vertical}
 .fhint{font-size:12px;color:var(--faint)}
@@ -280,7 +282,7 @@ input[type="file"]{display:none}
 .bk{background:var(--ok-bg);color:var(--ok)} .bw{background:var(--warn-bg);color:var(--warn)} .be{background:var(--err-bg);color:var(--err)}
 
 /* ══ COMPETÊNCIAS DCN ═══════════════════════════════════════ */
-.b-comp{background:#eef2f7;color:#2a5472;border:1px solid #ccd9e4;
+.b-comp{background:#eef2f7;color:#103f4c;border:1px solid #ccd9e4;
   font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;letter-spacing:.02em}
 .comp-chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
 /* Seletor no modal */
@@ -336,7 +338,7 @@ input[type="file"]{display:none}
 .cov-grid.g2{grid-template-columns:1fr}
 @media(min-width:980px){.cov-grid.g2{grid-template-columns:repeat(2,1fr)}}
 .cov-card.meio-am{--ac:#6b3d82}
-.cov-card.meio-cf{--ac:#2a5472}
+.cov-card.meio-cf{--ac:#103f4c}
 .cov-card .cov-list{max-height:520px}
 
 /* ══ NÍVEIS BLOOM ═══════════════════════════════════════════ */
@@ -345,7 +347,7 @@ input[type="file"]{display:none}
   border-radius:5px;cursor:pointer;color:var(--muted);line-height:1}
 .lvl:hover{border-color:var(--bd2)}
 .lvl.on{color:#fff}
-.lvl.on.l1{background:#2a5472;border-color:#2a5472}
+.lvl.on.l1{background:#103f4c;border-color:#103f4c}
 .lvl.on.l2{background:#906814;border-color:#906814}
 .lvl.on.l3{background:#2a7264;border-color:#2a7264}
 .lv-trail{display:inline-flex;gap:2px;flex-shrink:0;margin-top:2px}
@@ -353,7 +355,7 @@ input[type="file"]{display:none}
   display:flex;align-items:center;justify-content:center;background:var(--sf3);color:var(--faint);
   border:1px solid var(--bd)}
 .lvd.on{color:#fff;border-color:transparent}
-.lvd.on.l1{background:#2a5472}.lvd.on.l2{background:#906814}.lvd.on.l3{background:#2a7264}
+.lvd.on.l1{background:#103f4c}.lvd.on.l2{background:#906814}.lvd.on.l3{background:#2a7264}
 .b-comp.l2{background:#fdf6e0;border-color:#e4cf7c;color:#614708}
 .b-comp.l3{background:#e7f5f0;border-color:#9ecfc6;color:#1d5049}
 .b-comp small{font-weight:600;opacity:.8;margin-left:1px;font-size:9px}
@@ -631,7 +633,7 @@ input[type="file"]{display:none}
   padding:5px 8px;border-radius:var(--r-xs);transition:all .13s}
 .trail-name:hover{border-color:var(--bd);background:var(--sf)}
 .trail-name:focus{outline:none;border-color:var(--brand);background:var(--sf);
-  box-shadow:0 0 0 3px rgba(42,84,114,.1)}
+  box-shadow:0 0 0 3px rgba(16,63,76,.1)}
 .tpath{display:flex;gap:12px;overflow-x:auto;padding:16px 18px;background:var(--sf2);
   cursor:grab;user-select:none;border-top:1.5px solid var(--bd)}
 .tpath.panning{cursor:grabbing}
@@ -688,7 +690,7 @@ a{color:var(--brand)}
 .lp-card h2{font-family:var(--serif);font-weight:500;font-size:21px;margin-bottom:14px;color:var(--ink)}
 .start-btns{display:flex;flex-direction:column;gap:11px}
 .start-btn{display:flex;align-items:center;gap:15px;padding:15px 18px;border-radius:var(--r);border:1.5px solid var(--bd);background:var(--sf2);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:all .15s;width:100%}
-.start-btn:hover{border-color:var(--brand);background:var(--brand-l);box-shadow:0 0 0 3px rgba(42,84,114,.1)}
+.start-btn:hover{border-color:var(--brand);background:var(--brand-l);box-shadow:0 0 0 3px rgba(16,63,76,.1)}
 .start-btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .start-btn.primary span{color:#dbe7f0}
 .start-btn.primary:hover{background:var(--brand-d)}
@@ -811,3 +813,40 @@ noscript .nojs{display:block;max-width:760px;margin:20px auto;padding:16px;borde
 .foot-lc img{vertical-align:middle}
 .about-lc{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--sub);font-size:13px;line-height:1.5;border:1px solid var(--bd);border-radius:var(--r-sm);padding:10px 12px;background:var(--sf2)}
 .file-drop a.btn img{vertical-align:middle}
+
+/* ══ HARMONIZAÇÃO COM A IDENTIDADE DO LAB CORAL ═════════════
+   Mesmas fontes e paleta-base de labcoral.org (papel branco, tinta
+   escura, verde-petróleo e coral), mantendo as cores funcionais dos
+   eixos e dos status, que são próprias da ferramenta. */
+.val,.lp-h1,.lp-h2,.lp-card h2,.guia h3,.rep-head h1,.rep-h2,.hdr-title,.mtitle,.trail-name,.dcn-big,.pie-wrap h3,.start-h1{font-weight:400!important;letter-spacing:-.01em}
+.lp-h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.02em}
+.lp-h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08}
+.lp-card h2{font-size:28px}
+.guia h3{font-size:27px}
+.hdr-title{font-size:20px}
+.mtitle{font-size:21px}
+.lp,.lp-sec.alt{background:#fff}
+.lp-sec.alt{background:var(--brand-l)}
+.lp-hero{border-bottom:1px solid var(--bd)}
+.lbl,.conf-h,.about-h,.lp-kicker,.kpi .lbl,.mc .lbl{font-family:var(--mono);font-weight:400;letter-spacing:.16em;font-size:10.5px;text-transform:uppercase}
+.lp-kicker{background:none;border:none;padding:0;color:var(--coral-t);font-size:11.5px;letter-spacing:.2em}
+.lp-nav{border-bottom:1px solid var(--bd)}
+.lp-brand{display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:center;font-weight:400}
+.lp-brand img{grid-row:1/3}
+.lp-brand .wm{font-family:var(--serif);font-size:26px;line-height:1;letter-spacing:-.01em}
+.lp-brand .sub{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.lp-brand .sub i{font-family:var(--serif);font-size:13px;letter-spacing:0;text-transform:none;color:var(--coral-t);margin-right:.35em}
+.lp-links a{font-weight:400;color:#2a2e33;border-bottom:1px solid transparent;padding:4px 0}
+.lp-links a:hover{color:var(--ink);border-bottom-color:var(--coral)}
+.lp-step::before{background:none;color:var(--coral-t);font-family:var(--serif);font-size:34px;width:auto;height:auto;justify-content:flex-start}
+.lp-feat,.lp-step,.faq details,.cite-box,.lp-card{border-color:var(--bd)}
+.lp-card{box-shadow:0 18px 50px -20px rgba(11,46,56,.35);border:1px solid var(--bd)}
+.lp-badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.start-btn:hover{border-color:var(--brand)}
+.tab.active{color:var(--brand);border-bottom-color:var(--coral)}
+.app-hdr{border-bottom:1px solid var(--bd)}
+.vbanner{background:var(--brand-l)}
+:focus-visible{outline-color:var(--coral)}
+.guia .na-ferramenta{border-left-color:var(--coral);background:var(--brand-l)}
+.lp-real-in:hover{border-color:var(--coral)}
+.vbanner{font-family:var(--sans,'Inter'),sans-serif;font-size:13px}.vbanner strong{font-weight:600}

@@ -8,7 +8,7 @@
     2. Estado da aplicação (S) e funções auxiliares
     3. Modelo de dados e normalização (tolerante a dados antigos)
     4. Metas, totalizações de carga horária e verificação de conformidade
-    5. Persistência: rascunho no navegador + arquivo do PPC (.json) + CSV
+    5. Persistência: rascunho no navegador + arquivo do PPC (.csv, abre no Excel)
     6. Renderização das abas: PPC · Painel DCN · Caminho Formativo · Trilhas · Pendências · Relatório
     7. Modal de disciplina: CH, tipo, eixo, competências (fim/meio), pré-requisitos, ementa
     8. Versionamento por data, guia de primeiros passos e ajuda contextual
@@ -137,7 +137,7 @@ function leafCompCodes(ax){
 const BLOOM={1:{tag:'N1',nome:'Conhecer',desc:'lembrar / compreender'},
              2:{tag:'N2',nome:'Aplicar',desc:'aplicar / analisar'},
              3:{tag:'N3',nome:'Dominar',desc:'avaliar / criar'}};
-const BLOOM_CLR={1:'#2a5472',2:'#906814',3:'#2a7264'};
+const BLOOM_CLR={1:'#103f4c',2:'#906814',3:'#2a7264'};
 
 /* ═══ ATIVIDADES-MEIO · Art. 6º, parágrafo único ══════════════
    Duas famílias independentes (inclusive para estatística):
@@ -305,8 +305,8 @@ const AXIS_KEY={'Cuidado em Saúde':'cs','Tecnologia e Inovação em Saúde':'ti
 const AX_SHORT={'Cuidado em Saúde':'Cuidado','Tecnologia e Inovação em Saúde':'Tecnologia','Gestão em Saúde':'Gestão'};
 const AX_COL={'Cuidado em Saúde':'#2a7264','Tecnologia e Inovação em Saúde':'#9b3927','Gestão em Saúde':'#906814'};
 const TBADGE={'Obrigatória':'b-obr','Eletiva':'b-ele','Optativa':'b-opt','Estágio':'b-est','Atividades complementares':'b-atv','ACEx':'b-acex'};
-const TCOL={'Obrigatória':'#2a5472','Eletiva':'#6b3d82','Optativa':'#6a7860','Estágio':'#906814','Atividades complementares':'#7a4a2d','ACEx':'#2a7264'};
-const PC=['#2a5472','#2a7264','#6b3d82','#906814','#9b3927','#4a6b3a','#2a4a72','#724a2a','#3d6b5a','#5a3d72','#6b5a2a','#4a2a5a'];
+const TCOL={'Obrigatória':'#103f4c','Eletiva':'#6b3d82','Optativa':'#6a7860','Estágio':'#906814','Atividades complementares':'#7a4a2d','ACEx':'#2a7264'};
+const PC=['#103f4c','#2a7264','#6b3d82','#906814','#9b3927','#4a6b3a','#2a4a72','#724a2a','#3d6b5a','#5a3d72','#6b5a2a','#4a2a5a'];
 
 /* ═══════════ STATE ══════════════════════════════════════════ */
 let S=null,activeTab='ppc',fileHandle=null,dragId=null;
@@ -392,7 +392,9 @@ function normalize(st){
   ['totalTargetHours','requiredTargetHours','electiveTargetHours','internshipTargetHours','acexPercent','activitiesPercent'].forEach(k=>{
     c[k]=hasV(c[k])?Math.max(0,n(c[k])):DEFAULT_COURSE[k];
   });
-  c.versionDate=typeof c.versionDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(c.versionDate)?c.versionDate:'';
+  /* Aceita AAAA-MM-DD e também DD/MM/AAAA (data reformatada pelo Excel) */
+  const vd=String(c.versionDate??'').trim(),br=vd.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  c.versionDate=/^\d{4}-\d{2}-\d{2}$/.test(vd)?vd:br?`${br[3]}-${br[2].padStart(2,'0')}-${br[1].padStart(2,'0')}`:'';
   c.versionStatus=typeof c.versionStatus==='string'&&c.versionStatus?c.versionStatus:'em elaboração';
   const ck=c.checklist&&typeof c.checklist==='object'&&!Array.isArray(c.checklist)?c.checklist:{};
   c.checklist={};Object.keys(ck).forEach(k=>{if(MANUAL_KEYS.has(k)&&ck[k])c.checklist[k]=true;});
@@ -648,12 +650,14 @@ function checkSummary(){
    Três camadas, da mais automática para a mais portátil:
    1. Rascunho no navegador (localStorage): salvo a cada alteração,
       sem nenhuma ação do usuário;
-   2. Arquivo do PPC (.json) no computador: em Chrome e Edge, fica
-      sincronizado automaticamente depois de escolhido; nos demais
-      navegadores, é baixado sob demanda;
-   3. CSV completo (retrocompatível com o Gestor PPC) e planilha de
-      disciplinas para Excel, para quem prefere trabalhar em planilhas. */
-let _lastSaved=null,fileKind='json';
+   2. Arquivo do PPC (.csv) no computador: separado por ponto e vírgula,
+      em UTF-8 com BOM, abre em colunas no Excel em português e volta a
+      ser aberto pela ferramenta (inclusive depois de salvo pelo Excel).
+      Em Chrome e Edge fica sincronizado a cada alteração; nos demais
+      navegadores, é baixado sob demanda. Retrocompatível com o Gestor PPC;
+   3. Planilha resumida de disciplinas, só para leitura e reuniões.
+   O formato .json continua aceito na abertura, para quem já o usa. */
+let _lastSaved=null,fileKind='csv';
 
 function _updateSavedBadge(){
   const el=document.getElementById('hdrSub');if(!el||!S)return;
@@ -730,13 +734,11 @@ function downloadBlob(text,name,mime){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function downloadProject(){
-  downloadBlob(toProjectJson(),`${fileBase()}_${stamp()}.json`,'application/json;charset=utf-8');
-  toast('Arquivo do PPC baixado. Guarde-o em local seguro: ele contém todo o trabalho.');
+  downloadBlob('\uFEFF'+toCsv(),`${fileBase()}_${stamp()}.csv`,'text/csv;charset=utf-8');
+  toast('Arquivo do PPC (.csv) baixado. Ele abre no Excel e contém todo o trabalho: guarde-o em local seguro.');
 }
-function downloadCsv(){
-  downloadBlob('\uFEFF'+toCsv(),`${fileBase()}_completo_${stamp()}.csv`,'text/csv;charset=utf-8');
-  toast('CSV completo exportado.');
-}
+function downloadCsv(){downloadProject();}
+function downloadJson(){downloadBlob(toProjectJson(),`${fileBase()}_${stamp()}.json`,'application/json;charset=utf-8');toast('Cópia em .json baixada.');}
 /* Planilha legível (uma linha por disciplina), com ponto e vírgula e
    BOM UTF-8, que o Excel em português abre corretamente em colunas. */
 function toSheet(){
@@ -759,10 +761,10 @@ function downloadSheet(){
 async function linkFile(){
   if(!window.showSaveFilePicker){downloadProject();return;}
   try{
-    const h=await window.showSaveFilePicker({suggestedName:`${fileBase()}.json`,id:'dcnfarmacia-arquivo',
-      types:[{description:'Arquivo do PPC (DCN Farmácia)',accept:{'application/json':['.json']}}]});
-    const w=await h.createWritable();await w.write(toProjectJson());await w.close();
-    fileHandle=h;fileKind='json';_updateSavedBadge();
+    const h=await window.showSaveFilePicker({suggestedName:`${fileBase()}.csv`,id:'dcnfarmacia-arquivo',
+      types:[{description:'Arquivo do PPC (planilha CSV)',accept:{'text/csv':['.csv']}}]});
+    const w=await h.createWritable();await w.write(serialize('csv'));await w.close();
+    fileHandle=h;fileKind='csv';_updateSavedBadge();
     toast('Arquivo salvo. A partir de agora, cada alteração é gravada nele automaticamente.');
   }catch(e){if(e.name!=='AbortError'){downloadProject();}}
 }
@@ -772,14 +774,14 @@ async function openFile(){
   const prevHandle=fileHandle;fileHandle=null;
   try{
     const[handle]=await window.showOpenFilePicker({id:'dcnfarmacia-arquivo',multiple:false,
-      types:[{description:'PPC (DCN Farmácia .json ou CSV)',accept:{'application/json':['.json'],'text/csv':['.csv']}}]});
+      types:[{description:'Arquivo do PPC (.csv ou .json)',accept:{'text/csv':['.csv'],'application/json':['.json']}}]});
     const file=await handle.getFile();
-    const text=await file.text();
+    const text=await readFileText(file);
     importText(text,file.name);
     let perm='denied';
     try{perm=await handle.requestPermission({mode:'readwrite'});}catch(_){}
     fileHandle=perm==='granted'?handle:null;
-    fileKind=/\.csv$/i.test(file.name)?'csv':'json';
+    fileKind=/\.json$/i.test(file.name)?'json':'csv';
     showApp();
     toast(fileHandle?'PPC aberto. Alterações serão gravadas automaticamente neste arquivo.':'PPC aberto. Ele continua salvo neste navegador; use Arquivo › Salvar no computador para gravar um arquivo.');
   }catch(e){
@@ -787,12 +789,18 @@ async function openFile(){
     if(e.name!=='AbortError')alert('Não foi possível abrir o arquivo.\n\n'+e.message);
   }
 }
-function handleFile(e){
+/* O Excel no Windows pode salvar o CSV em Windows-1252 em vez de UTF-8:
+   lê como UTF-8 estrito e, se falhar, decodifica como Windows-1252. */
+async function readFileText(file){
+  const buf=await file.arrayBuffer();
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(buf);}
+  catch(_){return new TextDecoder('windows-1252').decode(buf);}
+}
+async function handleFile(e){
   const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=ev=>{try{fileHandle=null;importText(ev.target.result,f.name);showApp();toast('PPC aberto. Ele fica salvo neste navegador automaticamente.');}catch(err){alert('Não foi possível abrir o arquivo.\n\n'+err.message);}};
-  r.readAsText(f,'utf-8');
   e.target.value='';
+  try{const text=await readFileText(f);fileHandle=null;importText(text,f.name);showApp();toast('PPC aberto. Ele fica salvo neste navegador automaticamente.');}
+  catch(err){alert('Não foi possível abrir o arquivo.\n\n'+err.message);}
 }
 /* Ponto único de entrada de dados externos: identifica o formato,
    valida ANTES de substituir o trabalho atual e guarda cópia do rascunho. */
@@ -820,15 +828,20 @@ function importText(text,filename=''){
 }
 
 /* ═══════════ CSV completo (retrocompatível) ═════════════════ */
-function csvE(v){const s=String(v??'');return/[",\n\r]/.test(s)?`"${s.replaceAll('"','""')}"`:s;}
-function csvRow(obj){const row=new Array(CSV_HEADERS.length).fill('');Object.entries(obj).forEach(([k,v])=>{if(COL[k]!==undefined)row[COL[k]]=v??'';});return row.map(csvE).join(',');}
+/* Separador ";" e vírgula decimal: o padrão do Excel em português */
+const CSV_SEP=';';
+function csvE(v){
+  if(typeof v==='number')v=String(v).replace('.',',');
+  const s=String(v??'');return/[";,\n\r]/.test(s)?`"${s.replaceAll('"','""')}"`:s;
+}
+function csvRow(obj){const row=new Array(CSV_HEADERS.length).fill('');Object.entries(obj).forEach(([k,v])=>{if(COL[k]!==undefined)row[COL[k]]=v??'';});return row.map(csvE).join(CSV_SEP);}
 function toCsv(){
   const c=S.course;
   const compSer=d=>(d.competencies||[]).map(code=>`${code}:${(d.compLevels||{})[code]||1}`).join('|');
   const pendSer=d=>(d.pendencias&&d.pendencias.length)?JSON.stringify(d.pendencias):'';
   const courseCols={schema:SCHEMA,course_name:c.name,total_target_hours:c.totalTargetHours,required_target_hours:c.requiredTargetHours,elective_target_hours:c.electiveTargetHours,internship_target_hours:c.internshipTargetHours,acex_percent:c.acexPercent,activities_percent:c.activitiesPercent};
   const disc=d=>({discipline_id:d.id,name:d.name,type:d.type,axis:d.axis,trail_id:d.trailId||'',theory_hours:d.theoryHours,practice_hours:d.practiceHours,total_hours:d.totalHours,prerequisite_ids:d.prerequisites.join('|'),notes:d.notes,competency_codes:compSer(d),meio_codes:(d.meio||[]).join('|'),conteudo:d.conteudo||'',pendencias:pendSer(d),internship_scenario:d.scenario||''});
-  const rows=[CSV_HEADERS.join(',')];
+  const rows=[CSV_HEADERS.join(CSV_SEP)];
   rows.push(csvRow({...courseCols,record_type:'course',version_date:c.versionDate||'',version_status:c.versionStatus||'',checklist_json:JSON.stringify(c.checklist||{}),institution:c.institution||''}));
   (S.trails||[]).forEach(t=>rows.push(csvRow({schema:SCHEMA,record_type:'trail',course_name:c.name,trail_id:t.id,notes:t.desc||'',trail_name:t.name,trail_items:(t.items||[]).map(it=>`${it.courseId}:${it.period}`).join('|')})));
   S.periods.slice().sort((a,b)=>a.number-b.number).forEach(p=>{
@@ -837,7 +850,7 @@ function toCsv(){
     p.courses.slice().sort(sortDiscs).forEach(d=>rows.push(csvRow({...pc,...disc(d),scope:'discipline'})));
   });
   S.electiveBank.slice().sort(sortDiscs).forEach(d=>rows.push(csvRow({...courseCols,...disc(d),scope:'elective_bank'})));
-  return rows.join('\n');
+  return rows.join('\r\n');
 }
 /* Aceita vírgula (padrão) ou ponto e vírgula (CSV salvo de novo pelo
    Excel em português); o separador é detectado na linha de cabeçalho. */
@@ -1153,7 +1166,7 @@ function renderPeriods(){
 <td class="dch">${d.theoryHours>0?d.theoryHours+'h':' - '}</td>
 <td class="dch">${d.practiceHours>0?d.practiceHours+'h':' - '}</td>
 <td class="dcht">${d.totalHours}h</td>
-<td>${axisBadge(d.axis)}</td><td>${typeBadge(d.type)}</td>
+<td>${d.type==='Estágio'?scenarioBadge(d):axisBadge(d.axis)}</td><td>${typeBadge(d.type)}</td>
 <td class="dacol"><button class="btn btn-ico btn-g" data-editdisc="${d.id}" data-epid="${p.id}" title="Editar disciplina" aria-label="Editar ${esc(d.name)}">✎</button><button class="btn btn-ico btn-g" data-deldisc="${d.id}" style="color:var(--err)" title="Excluir disciplina" aria-label="Excluir ${esc(d.name)}">✕</button></td>`;
         tb.appendChild(tr);
       });
@@ -1201,6 +1214,11 @@ function axisBadge(ax){
   const cls={'Cuidado em Saúde':'b-cs','Tecnologia e Inovação em Saúde':'b-ti','Gestão em Saúde':'b-gs','':'b-na'}[ax]||'b-na';
   return`<span class="b ${cls}">${esc(nm)}</span>`;
 }
+/* Estágio não recebe eixo (Art. 7º, § 2º): mostra o cenário de prática (Art. 8º, § 3º) */
+function scenarioBadge(d){
+  const sc=SCENARIOS[d.scenario];
+  return sc?`<span class="b b-est" title="${esc(sc.label)} · ${sc.ref}">🏥 ${esc(sc.short)} · ${sc.pct}%</span>`:`<span class="b be" title="Informe o cenário de prática do estágio (Art. 8º, § 3º)">🏥 cenário?</span>`;
+}
 function typeBadge(type){
   const cls=TBADGE[type]||'b-opt';
   const s={'Obrigatória':'Obrig.','Atividades complementares':'A.Comp.','Estágio':'Estágio','Eletiva':'Eletiva','Optativa':'Optativa','ACEx':'ACEx'}[type]||type;
@@ -1230,7 +1248,7 @@ function renderElectiveBank(){
     tr.innerHTML=`<td class="typ" style="background:${TCOL[d.type]??'#aaa'}"></td>
 <td><div class="dname" role="button" tabindex="0" aria-label="Abrir ${esc(d.name)}">${esc(d.name)}</div>${compChips(d)}</td>
 <td class="dcht">${d.totalHours}h</td>
-<td>${axisBadge(d.axis)}</td><td>${typeBadge(d.type)}</td>
+<td>${d.type==='Estágio'?scenarioBadge(d):axisBadge(d.axis)}</td><td>${typeBadge(d.type)}</td>
 <td>${locBadge}</td>
 <td class="dacol">
   <button class="btn btn-xs btn-g" data-editdisc="${d.id}" data-epid="${d.loc}" title="Editar / Atribuir a período" style="gap:4px;padding:5px 9px;font-size:12px">✎ Editar / Mover</button>
@@ -1401,15 +1419,15 @@ function buildConformity(print){
 }
 function buildScenarioCard(){
   const sc=scenarioStats();
-  if(!sc.tot)return'';
+  const head=`<div class="card"><div class="card-h"><h2>🏥 Estágio curricular · regra própria do Art. 8º, § 3º</h2></div><div style="padding:14px 22px"><p class="conf-hint">Pela DCN, o estágio fica <strong>fora</strong> da distribuição 50/40/10 dos eixos (Art. 7º, § 2º) e tem distribuição própria: <strong>60%</strong> fármacos, cosméticos, medicamentos e assistência farmacêutica; <strong>30%</strong> análises clínicas, genéticas e toxicológicas e alimentos; <strong>10%</strong> especificidades institucionais e regionais. Ele deve somar no mínimo 20% da CH total (${fmt(n(S.course.totalTargetHours)*0.2)} h) e começar até o 3º semestre.</p>`;
+  if(!sc.tot)return head+`<p class="conf-hint" style="color:var(--err)">Nenhum componente do tipo Estágio cadastrado.</p></div></div>`;
   const bars=Object.entries(SCENARIOS).map(([k,v])=>{
     const pct=sc.by[k]/sc.tot*100,d=pct-v.pct;
     return`<div class="sc-row"><span class="sc-l">${esc(v.short)} <small>(${esc(v.ref)})</small></span>
 <div class="pb"><div class="pb-fill" style="width:${Math.min(100,pct).toFixed(1)}%;background:${Math.abs(d)<=2?'var(--ok)':'var(--warn)'}"></div><div class="pb-tgt" style="left:${v.pct}%"></div></div>
 <span class="sc-v">${pct.toFixed(1)}% <small>meta ${v.pct}% · ${fmt(sc.by[k])}h</small></span></div>`;
   }).join('');
-  return`<div class="card"><div class="card-h"><h2>🏥 Estágio por cenário de prática · Art. 8º, § 3º</h2></div>
-<div style="padding:14px 22px">${bars}${sc.unclassified?`<p class="conf-hint" style="color:var(--warn)">⚠ ${fmt(sc.unclassified)} h de estágio ainda sem cenário. Abra cada componente do tipo Estágio e escolha o cenário de prática.</p>`:''}</div></div>`;
+  return head+`<p class="conf-hint">Total de estágio: <strong>${fmt(sc.tot)} h</strong>.</p>${bars}${sc.unclassified?`<p class="conf-hint" style="color:var(--warn)">⚠ ${fmt(sc.unclassified)} h de estágio ainda sem cenário. Abra cada componente do tipo Estágio e escolha o cenário de prática.</p>`:''}</div></div>`;
 }
 function toggleCheck(key,on){
   if(!MANUAL_KEYS.has(key)||!S)return;
@@ -1691,21 +1709,21 @@ function buildGraphSvg(periods){
     const x=leftPad+pi*(nodeW+colGap);
     const chA=periodTotal(p),chC=periodCurricular(p),tgt=p.requiredTargetHours,ap=p.requiredTargetApplies;
     footer+=`<line x1="${x}" y1="${yFoot}" x2="${x+nodeW}" y2="${yFoot}" stroke="${pClr(pi)}" stroke-width="2" opacity=".55"/>`;
-    footer+=`<text x="${x+nodeW/2}" y="${yFoot+17}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${pClr(pi)}" font-family="Lora">Σ ${fmt(chA)}h</text>`;
+    footer+=`<text x="${x+nodeW/2}" y="${yFoot+17}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${pClr(pi)}" font-family="Instrument Serif">Σ ${fmt(chA)}h</text>`;
     if(ap&&tgt>0){
       const dd=chC-tgt;
       const cor=Math.abs(dd)<1?'#2a7264':dd>0?'#9b3927':'#906814';
       footer+=`<text x="${x+nodeW/2}" y="${yFoot+32}" text-anchor="middle" font-size="9.5" fill="${cor}" font-family="Inter">Curr. ${fmt(chC)}h · Meta ${fmt(tgt)}h · ${signed(dd)}h</text>`;
     }else{
-      footer+=`<text x="${x+nodeW/2}" y="${yFoot+32}" text-anchor="middle" font-size="9.5" fill="#8a7560" font-family="Inter">Curricular: ${fmt(chC)}h</text>`;
+      footer+=`<text x="${x+nodeW/2}" y="${yFoot+32}" text-anchor="middle" font-size="9.5" fill="#5d6166" font-family="Inter">Curricular: ${fmt(chC)}h</text>`;
     }
   });
   if(bank.length){
     const x=leftPad+periods.length*(nodeW+colGap);
     const chB=bank.reduce((s,c)=>s+n(c.totalHours),0);
-    footer+=`<line x1="${x}" y1="${yFoot}" x2="${x+nodeW}" y2="${yFoot}" stroke="#8a7560" stroke-width="2" opacity=".55"/>`;
-    footer+=`<text x="${x+nodeW/2}" y="${yFoot+17}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#8a7560" font-family="Lora">Σ ${fmt(chB)}h</text>`;
-    footer+=`<text x="${x+nodeW/2}" y="${yFoot+32}" text-anchor="middle" font-size="9.5" fill="#8a7560" font-family="Inter">${bank.length} componente${bank.length>1?'s':''} no banco</text>`;
+    footer+=`<line x1="${x}" y1="${yFoot}" x2="${x+nodeW}" y2="${yFoot}" stroke="#5d6166" stroke-width="2" opacity=".55"/>`;
+    footer+=`<text x="${x+nodeW/2}" y="${yFoot+17}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5d6166" font-family="Instrument Serif">Σ ${fmt(chB)}h</text>`;
+    footer+=`<text x="${x+nodeW/2}" y="${yFoot+32}" text-anchor="middle" font-size="9.5" fill="#5d6166" font-family="Inter">${bank.length} componente${bank.length>1?'s':''} no banco</text>`;
   }
   /* Conjuntos de foco */
   let hi=null;const targets=new Set();
@@ -1734,7 +1752,7 @@ function buildGraphSvg(periods){
     labels+=`<text x="${leftPad+pi*(nodeW+colGap)+nodeW/2}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="${pClr(pi)}" font-family="Inter">${p.number}º Período</text>`;
   });
   if(bank.length){
-    labels+=`<text x="${leftPad+periods.length*(nodeW+colGap)+nodeW/2}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#8a7560" font-family="Inter">Banco · Elet./Opt./Outros</text>`;
+    labels+=`<text x="${leftPad+periods.length*(nodeW+colGap)+nodeW/2}" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#5d6166" font-family="Inter">Banco · Elet./Opt./Outros</text>`;
   }
   let nodes='';
   Object.values(pos).forEach(({x,y,c,ghost})=>{
@@ -1765,7 +1783,7 @@ ${badge}</g>`;
   return`<svg viewBox="0 0 ${W} ${H}" style="width:${W}px;min-width:100%" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#cdc4b8"/></marker>
-<marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2a5472"/></marker>
+<marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#103f4c"/></marker>
 </defs>${colbg}${edges}${labels}${nodes}${footer}</svg>`;
 }
 /* ── Interações do grafo: arrastar e soltar entre colunas, edição por
@@ -1804,7 +1822,7 @@ function _gColFromEvent(e,d){
 }
 function _gHighlight(i){
   document.querySelectorAll('[id^="gcolbg_"]').forEach(r=>r.setAttribute('fill','transparent'));
-  if(i>=0){const r=document.getElementById('gcolbg_'+i);if(r)r.setAttribute('fill','rgba(42,84,114,.08)');}
+  if(i>=0){const r=document.getElementById('gcolbg_'+i);if(r)r.setAttribute('fill','rgba(16,63,76,.08)');}
 }
 document.addEventListener('pointerdown',e=>{
   if(e.button!==0)return;
@@ -1913,7 +1931,7 @@ function buildPie(base){
     paths+=`<path d="M${cx},${cy}L${x1.toFixed(2)},${y1.toFixed(2)}A${r},${r} 0 ${a>Math.PI?1:0},1 ${x2.toFixed(2)},${y2.toFixed(2)}Z" fill="${s.c}" stroke="var(--sf)" stroke-width="2.5"/>`;
     angle+=a;
   });
-  return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">${paths}<circle cx="${cx}" cy="${cy}" r="${ri}" fill="var(--sf)"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="10" fill="var(--muted)" font-weight="600" font-family="Inter">base DCN</text><text x="${cx}" y="${cy+10}" text-anchor="middle" font-family="Lora" font-size="14" fill="var(--sub)" font-weight="500">${fmt(total)}h</text></svg>`;
+  return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">${paths}<circle cx="${cx}" cy="${cy}" r="${ri}" fill="var(--sf)"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="10" fill="var(--muted)" font-weight="600" font-family="Inter">base DCN</text><text x="${cx}" y="${cy+10}" text-anchor="middle" font-family="Instrument Serif" font-size="14" fill="var(--sub)" font-weight="500">${fmt(total)}h</text></svg>`;
 }
 
 /* ═══════════ BAR CHART ═══════════════════════════════════════ */
@@ -1926,7 +1944,7 @@ function buildBars(){
   [0,25,50,75,100].forEach(pct=>{
     const y=pT+bH*(1-pct/100);
     grid+=`<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W-pR}" y2="${y.toFixed(1)}" stroke="var(--bd)" stroke-width="${pct===0?1.5:1}" stroke-dasharray="${pct>0?'4,4':''}"/>`;
-    grid+=`<text x="${pL-5}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="9" fill="var(--faint)" font-family="'SF Mono','Courier New'">${pct}%</text>`;
+    grid+=`<text x="${pL-5}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="9" fill="var(--faint)" font-family="'JetBrains Mono',monospace">${pct}%</text>`;
   });
   /* DCN target lines */
   [[50,AX_COL['Cuidado em Saúde']],[40,AX_COL['Tecnologia e Inovação em Saúde']],[10,AX_COL['Gestão em Saúde']]].forEach(([pct,c])=>{
@@ -2025,7 +2043,7 @@ function buildModalBody(){
   <div class="fld">
     <label class="flbl" for="mAxis">Eixo <span id="mAxisNote" style="font-size:11px;color:var(--faint);font-weight:400;text-transform:none">${noAxis?'(N/A para este tipo)':''}</span></label>
     <select class="fs" id="mAxis" ${noAxis?'disabled':''} onchange="renderCompPicker()">${axisOpts}</select>
-    <div class="fhint" id="mAxisHint">${noAxis?'Estágio, ACEx e Ativ. Comp. não pertencem a eixos.':'Eletivas e Optativas podem ficar sem eixo.'}</div>
+    <div class="fhint" id="mAxisHint">${d.type==='Estágio'?'O estágio fica fora dos eixos 50/40/10 (Art. 7º, § 2º) e segue regra própria: 60/30/10 por cenário de prática (Art. 8º, § 3º). Informe o cenário abaixo.':noAxis?'ACEx e atividades complementares não pertencem a eixos (Art. 7º, § 2º).':'Eletivas e Optativas podem ficar sem eixo.'}</div>
   </div>
 </div>
 ${pid?`<div class="fld"><label class="flbl" for="mPeriod">Período / Banco</label><select class="fs" id="mPeriod">${pOpts}${bankOpt}</select><div class="fhint">O banco reúne eletivas e optativas ofertadas sem período fixo (flexibilização curricular, Art. 12, § 6º, IV).</div></div>`:''}
@@ -2100,7 +2118,7 @@ function mTypeChg(){
   const type=document.getElementById('mType').value,noAxis=NO_AXIS.has(type);
   const sel=document.getElementById('mAxis'),note=document.getElementById('mAxisNote'),hint=document.getElementById('mAxisHint');
   sel.disabled=noAxis;
-  if(noAxis){sel.value='';note.textContent='(N/A para este tipo)';hint.textContent='Estágio, ACEx e Ativ. Comp. não pertencem a eixos.';}
+  if(noAxis){sel.value='';note.textContent='(N/A para este tipo)';hint.textContent=type==='Estágio'?'O estágio fica fora dos eixos 50/40/10 (Art. 7º, § 2º) e segue regra própria: 60/30/10 por cenário de prática (Art. 8º, § 3º). Informe o cenário abaixo.':'ACEx e atividades complementares não pertencem a eixos (Art. 7º, § 2º).';}
   else{note.textContent='';hint.textContent='Eletivas e Optativas podem ficar sem eixo.';}
   const sw=document.getElementById('mScenWrap');if(sw)sw.hidden=type!=='Estágio';
   renderCompPicker();
@@ -2428,7 +2446,7 @@ document.addEventListener('pointermove',e=>{
 }));
 
 /* ═══════════ PRIMEIROS PASSOS (guia guiado) ═════════════════
-   Abre automaticamente no primeiro PPC criado ou no exemplo, e pode
+   Abre automaticamente no primeiro PPC criado ou no PPC modelo, e pode
    ser reaberto em Ajuda › Primeiros passos. Cada etapa explica o que
    fazer e o porquê, citando a Res. CNE/CES nº 6/2017. */
 const TOUR_KEY='dcnfarmacia_tour_visto';
@@ -2470,8 +2488,8 @@ const TUTORIAL_STEPS=[
 <p>A aba <strong>Relatório</strong> gera um documento para imprimir ou salvar em PDF, pronto para anexar à ata do NDE ou do Colegiado.</p>
 <p>Use também o <strong>Caminho Formativo</strong> (grafo de pré-requisitos e competências) e as <strong>Trilhas Formativas</strong> (conjuntos de eletivas sugeridas).</p>`},
 {title:'💾 7. Salvar e compartilhar',body:`
-<p>O trabalho é salvo <strong>automaticamente neste navegador</strong>. Para guardar uma cópia ou enviar ao NDE, use <strong>Arquivo › Baixar arquivo do PPC</strong>: é um arquivo único que qualquer colega abre em <strong>Arquivo › Abrir</strong>.</p>
-<p>No Chrome e no Edge, <strong>Arquivo › Salvar no computador</strong> mantém um arquivo sincronizado a cada alteração. Para trabalhar em planilha, exporte a <strong>planilha de disciplinas</strong> (abre no Excel).</p>
+<p>O trabalho é salvo <strong>automaticamente neste navegador</strong>. Para guardar uma cópia ou enviar ao NDE, use <strong>Arquivo › Baixar arquivo do PPC</strong>: é uma planilha <strong>.csv</strong> que abre no Excel e que qualquer colega abre aqui em <strong>Arquivo › Abrir</strong>, mesmo depois de ajustada e salva no Excel.</p>
+<p>No Chrome e no Edge, <strong>Arquivo › Salvar no computador</strong> mantém essa planilha sincronizada a cada alteração.</p>
 <p>Este guia fica disponível em <strong>Ajuda › Primeiros passos</strong> e o texto completo da explicação está na aba <strong>Guia da DCN</strong>. Bom trabalho! 🎓</p>`}
 ];
 let _tutIdx=0;
@@ -2652,6 +2670,7 @@ function runAction(act){
     case'download':downloadProject();break;
     case'sheet':downloadSheet();break;
     case'csv':downloadCsv();break;
+    case'json':downloadJson();break;
     case'version':duplicateVersion();break;
     case'report':activeTab='report';render();window.scrollTo({top:0});break;
     case'home':saveState();showStart();break;
@@ -2678,18 +2697,18 @@ function startNew(){
   maybeTour();
 }
 function loadExample(){
-  if(typeof DCN_EXEMPLO==='undefined'){alert('O PPC de exemplo não pôde ser carregado.');return;}
-  if(S&&allCourses().length&&!confirm('Abrir o PPC de exemplo?\n\nO trabalho atual deste navegador será substituído. Se ainda não o fez, cancele e baixe o arquivo do PPC.'))return;
+  if(typeof DCN_EXEMPLO==='undefined'){alert('O PPC modelo não pôde ser carregado.');return;}
+  if(S&&allCourses().length&&!confirm('Abrir o PPC modelo?\n\nO trabalho atual deste navegador será substituído. Se ainda não o fez, cancele e baixe o arquivo do PPC.'))return;
   if(!S&&hasDraft()){
     let raw=null;try{raw=JSON.parse(_storageGet(STORAGE)||'null');}catch(_){}
     if(raw&&((raw.periods||[]).some(p=>(p.courses||[]).length)||(raw.electiveBank||[]).length)&&
-      !confirm('Há um PPC salvo neste navegador. Abrir o exemplo vai substituí-lo.\n\nDeseja continuar?'))return;
+      !confirm('Há um PPC salvo neste navegador. Abrir o PPC modelo vai substituí-lo.\n\nDeseja continuar?'))return;
   }
   fileHandle=null;fileKind='json';
   importText(JSON.stringify(DCN_EXEMPLO),'exemplo.json');
   S.course.versionDate=_todayIso();saveState();
-  activeTab='dash';showApp();
-  toast('PPC de exemplo aberto: um curso fictício para explorar a ferramenta. Altere à vontade.');
+  activeTab='ppc';showApp();
+  toast('PPC modelo aberto. Renomeie o curso em Configurações e adapte a matriz à realidade da sua instituição.');
   maybeTour();
 }
 document.getElementById('hiddenFilePick').addEventListener('change',handleFile);

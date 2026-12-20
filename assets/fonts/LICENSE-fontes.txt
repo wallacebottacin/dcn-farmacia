@@ -1,0 +1,5 @@
+Fontes incluídas, todas sob a SIL Open Font License 1.1 (https://openfontlicense.org):
+- Inter (Rasmus Andersson) · ver LICENSE-Inter-OFL.txt
+- Instrument Serif (Instrument) · OFL 1.1
+- JetBrains Mono (JetBrains) · OFL 1.1
+As mesmas fontes da identidade visual do Lab Coral (labcoral.org).
