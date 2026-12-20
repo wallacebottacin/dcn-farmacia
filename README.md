@@ -49,7 +49,7 @@ O arquivo [`CITATION.cff`](CITATION.cff) permite gerar a citação em APA e BibT
 
 ## Licença
 
-Software livre sob a [GNU GPL v3.0 ou posterior](LICENSE), com termo adicional de atribuição (seção 7(b) da GPLv3) descrito em [`NOTICE.md`](NOTICE.md): versões modificadas devem manter o crédito ao autor e a referência bibliográfica, e permanecer livres. Programa com registro no INPI.
+Software livre sob a [GNU GPL v3.0 ou posterior](LICENSE), com termos adicionais descritos em [`NOTICE.md`](NOTICE.md): versões modificadas devem manter o crédito textual ao autor e a referência bibliográfica, permanecer livres, indicar que foram modificadas e por quem, e não usar o logotipo do Lab Coral. O autor, o Lab Coral e a UFPE não respondem por versões modificadas por terceiros. Programa com registro no INPI.
 
 ## Desenvolvimento
 

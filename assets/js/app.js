@@ -2543,7 +2543,7 @@ function openAbout(){
 <p class="about-cite" id="aboutCite">${esc(CREDITS.citacao)}</p>
 <button class="btn btn-sm" onclick="copyCite()">📋 Copiar referência</button>
 <h4 class="about-h">Licença</h4>
-<p style="font-size:12.5px;color:var(--muted);line-height:1.6">Software livre sob a licença <strong>GNU GPL v3.0 ou posterior</strong>, com termo adicional de atribuição: você pode usar, estudar, modificar e redistribuir, desde que mantenha o crédito ao autor e a referência acima, e que as versões modificadas também sejam livres. Registro de programa de computador no INPI.</p>
+<p style="font-size:12.5px;color:var(--muted);line-height:1.6">Software livre sob a licença <strong>GNU GPL v3.0 ou posterior</strong>, com termo adicional de atribuição: você pode usar, estudar, modificar e redistribuir, desde que mantenha o crédito ao autor e a referência acima, e que as versões modificadas também sejam livres e indiquem quem as modificou. O autor, o Lab Coral e a UFPE não respondem por versões modificadas por terceiros, que não podem usar o logotipo do Lab Coral. Registro de programa de computador no INPI.</p>
 <h4 class="about-h">Privacidade</h4>
 <p style="font-size:12.5px;color:var(--muted);line-height:1.6">Aplicação executada inteiramente no navegador: sem servidor, sem cadastro, sem rastreadores e sem envio de dados pela internet. O PPC fica no armazenamento local do navegador e nos arquivos que você baixar.</p>
 <p style="font-size:12.5px"><a href="${esc(APP.repo)}" target="_blank" rel="noopener">Código-fonte, sugestões e relato de problemas no GitHub</a></p>`;

@@ -9,11 +9,12 @@ Este programa é software livre, distribuído sob a **GNU General Public License
 
 ## Termo adicional (GPLv3, seção 7, alínea b)
 
-Conforme a seção 7(b) da GPLv3, este programa é distribuído com o seguinte termo adicional, que se aplica a todas as cópias e versões modificadas:
+Conforme a seção 7, alíneas b, c e e, da GPLv3, este programa é distribuído com o seguinte termo adicional, que se aplica a todas as cópias e versões modificadas:
 
-1. As versões modificadas ou redistribuídas devem **preservar este aviso** e o crédito ao autor original, "Wallace Entringer Bottacin · Lab Coral (labcoral.org) · UFPE", e o logotipo do Lab Coral, nas informações legais exibidas pela interface (rodapé, tela "Sobre e como citar" e relatório gerado), ainda que acrescentem os créditos de quem fez as modificações.
+1. As versões modificadas ou redistribuídas devem **preservar este aviso** e o crédito textual ao autor original, "Wallace Entringer Bottacin · Lab Coral (labcoral.org) · UFPE", nas informações legais exibidas pela interface (tela "Sobre e como citar" e relatório gerado), na forma de "baseado em" ou equivalente, ainda que acrescentem os créditos de quem fez as modificações.
 2. As versões modificadas devem **preservar a referência bibliográfica** do programa original exibida na tela "Sobre e como citar" e no arquivo `CITATION.cff`.
-3. As versões modificadas devem indicar, de forma razoável, que foram alteradas em relação ao original, e não podem usar o nome do autor para sugerir que ele endossa a versão modificada.
+3. As versões modificadas devem indicar, de forma clara, que foram alteradas em relação ao original e por quem. O autor, o Lab Coral e a UFPE **não têm responsabilidade** por versões modificadas por terceiros, e seus nomes não podem ser usados para sugerir autoria, endosso ou responsabilidade sobre elas (GPLv3, seção 7, alíneas c e e).
+4. As versões modificadas **não podem usar o logotipo do Lab Coral** nem o nome "DCN Farmácia" como marca da versão modificada; o crédito ao projeto original é feito apenas por texto.
 
 ## Como citar
 
@@ -27,4 +28,4 @@ Programa de computador com registro no Instituto Nacional da Propriedade Industr
 
 - Fontes **Inter** (Rasmus Andersson) e **Lora** (Cyreal), sob a SIL Open Font License 1.1 (`assets/fonts/`).
 
-- Logotipo do **Lab Coral**: marca do laboratório, incluída como crédito de realização. Não é coberta pela GPL; versões modificadas podem mantê-la apenas como crédito ao projeto original (`assets/img/labcoral.svg`, `assets/img/labcoral-logo-512.png`).
+- Logotipo do **Lab Coral** (`assets/img/labcoral.svg`, `assets/img/labcoral-logo-512.png`): marca do laboratório, usada apenas na versão oficial. Não é coberta pela GPL e deve ser removida das versões modificadas.
