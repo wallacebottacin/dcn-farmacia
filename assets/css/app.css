@@ -850,3 +850,16 @@ noscript .nojs{display:block;max-width:760px;margin:20px auto;padding:16px;borde
 .guia .na-ferramenta{border-left-color:var(--coral);background:var(--brand-l)}
 .lp-real-in:hover{border-color:var(--coral)}
 .vbanner{font-family:var(--sans,'Inter'),sans-serif;font-size:13px}.vbanner strong{font-weight:600}
+/* Marca: ícone à esquerda, nome e assinatura empilhados e alinhados */
+.lp-brand{display:flex!important;align-items:center;gap:12px}
+.lp-brand img{width:40px;height:40px;flex-shrink:0}
+.lp-brand .bt{display:flex;flex-direction:column;justify-content:center;gap:5px;line-height:1}
+.lp-brand .wm{font-size:27px;line-height:.9}
+.lp-brand .sub{display:flex;align-items:baseline;gap:5px;margin:0;line-height:1}
+.lp-brand .sub i{margin:0}
+.lp-brand .wm,.lp-brand .sub{white-space:nowrap}
+@media(max-width:760px){
+  .lp-nav{flex-wrap:wrap;row-gap:10px;padding:14px 18px}
+  .lp-links{margin-left:0;width:100%;gap:16px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding-bottom:2px}
+  .lp-links a{font-size:13.5px}
+}

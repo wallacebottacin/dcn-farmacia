@@ -9,7 +9,9 @@ O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/).
 - O arquivo do PPC passa a ser uma planilha .csv (ponto e vírgula, UTF-8), que abre no Excel em português e volta a abrir na ferramenta, inclusive depois de salva pelo Excel (datas, vírgula decimal e codificação Windows-1252 são reconhecidas). Arquivos .json continuam aceitos.
 - O ponto de partida recomendado é o PPC modelo, que inclui Farmacoterapia I e II, Farmácia Clínica e Cuidado Farmacêutico, Semiologia e Propedêutica Aplicada à Farmácia Clínica, Saúde Digital e Inteligência Artificial Aplicada às Ciências Farmacêuticas.
 - Estágio exibe o cenário de prática (Art. 8º, § 3º) no lugar do eixo, e o painel explica que ele segue regra própria, fora da distribuição 50/40/10 (Art. 7º, § 2º).
-- Metadados para o Zenodo (.zenodo.json) e DOI.
+- Arquivamento no Zenodo com DOI do projeto 10.5281/zenodo.25452062 (versão 1.1.0: 10.5281/zenodo.25452063).
+- Licença: versões modificadas mantêm apenas o crédito textual, sem o logotipo do Lab Coral, e o autor não responde por elas.
+- Marca "DCN Farmácia por Lab Coral" alinhada, também no celular.
 
 ## [1.0.0] - 2026-12-20
 

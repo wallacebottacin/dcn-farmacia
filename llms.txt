@@ -5,6 +5,7 @@
 Autor: Prof. Dr. Wallace Entringer Bottacin, Lab Coral (Laboratório de Saúde Digital e IA Aplicada à Clínica, https://labcoral.org), Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco (UFPE).
 Endereço: https://wallacebottacin.github.io/dcn-farmacia/
 Código-fonte: https://github.com/wallacebottacin/dcn-farmacia
+DOI (Zenodo, todas as versões): https://doi.org/10.5281/zenodo.25452062
 Idioma: português do Brasil.
 
 ## O que a ferramenta verifica (com o dispositivo da Resolução)
@@ -31,7 +32,7 @@ Idioma: português do Brasil.
 
 ## Como citar
 
-BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
 
 ## Links
 

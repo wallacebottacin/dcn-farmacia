@@ -65,6 +65,8 @@
       "offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},
       "license":"https://www.gnu.org/licenses/gpl-3.0.html",
       "codeRepository":"https://github.com/wallacebottacin/dcn-farmacia",
+      "identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.25452062","url":"https://doi.org/10.5281/zenodo.25452062"},
+      "sameAs":["https://doi.org/10.5281/zenodo.25452062","https://github.com/wallacebottacin/dcn-farmacia"],
       "image":"https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png",
       "screenshot":"https://wallacebottacin.github.io/dcn-farmacia/assets/img/og-image.png",
       "featureList":["Matriz curricular por períodos e banco de eletivas","Classificação por eixos de formação (Art. 5º e Art. 7º, § 2º)","Indicador de Ciências Farmacêuticas (Art. 7º, § 3º)","Verificação do estágio: 20%, início até o 3º semestre e cenários 60/30/10 (Art. 8º)","Mapeamento de competências com níveis de Bloom","Grafo de pré-requisitos e trilhas formativas","Checklist documental da Resolução","Relatório para o NDE em PDF","Funciona offline, sem cadastro e sem envio de dados"],
@@ -115,7 +117,7 @@
         {"@type":"Question","name":"Qual é o limite das atividades complementares?","acceptedAnswer":{"@type":"Answer","text":"Pelo Art. 10, § 2º, as atividades complementares devem corresponder a no máximo 3% da carga horária total do curso e ser validadas por Comissão de Docentes."}},
         {"@type":"Question","name":"Meus dados ficam salvos onde?","acceptedAnswer":{"@type":"Answer","text":"No próprio navegador e nos arquivos que você baixar. A ferramenta não tem servidor nem cadastro e não envia dados pela internet."}},
         {"@type":"Question","name":"Como compartilhar o PPC com os membros do NDE?","acceptedAnswer":{"@type":"Answer","text":"Baixe o arquivo do PPC pelo menu Arquivo: é uma planilha .csv que abre no Excel. Envie aos colegas, que a abrem em Arquivo, Abrir. Também é possível gerar um relatório em PDF."}},
-        {"@type":"Question","name":"Como citar o DCN Farmácia?","acceptedAnswer":{"@type":"Answer","text":"BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/."}}
+        {"@type":"Question","name":"Como citar o DCN Farmácia?","acceptedAnswer":{"@type":"Answer","text":"BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/."}}
       ]
     },
     {
@@ -145,7 +147,7 @@ const APP={
 };
 const CREDITS={
   texto:'Desenvolvido por Prof. Dr. Wallace Entringer Bottacin · Lab Coral, Laboratório de Saúde Digital e IA Aplicada à Clínica (labcoral.org) · Departamento de Ciências Farmacêuticas · Universidade Federal de Pernambuco (UFPE).',
-  citacao:'BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.'
+  citacao:'BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.'
 };
 Object.freeze(APP);Object.freeze(CREDITS);
 </script>
@@ -160,7 +162,7 @@ Object.freeze(APP);Object.freeze(CREDITS);
 <!-- ══ PÁGINA INICIAL ═══════════════════════════════════════ -->
 <div id="startScreen" class="lp">
   <header class="lp-nav">
-    <a class="lp-brand" href="./"><img src="assets/img/icon.svg" alt="" width="38" height="38"><span class="wm">DCN Farmácia</span><span class="sub"><i>por</i>Lab Coral · UFPE</span></a>
+    <a class="lp-brand" href="./"><img src="assets/img/icon.svg" alt="" width="40" height="40"><span class="bt"><span class="wm">DCN Farmácia</span><span class="sub"><i>por</i>Lab Coral · UFPE</span></span></a>
     <nav class="lp-links" aria-label="Seções da página">
       <a href="#como-funciona">Como funciona</a>
       <a href="#guia">Guia da DCN</a>
@@ -320,8 +322,8 @@ Object.freeze(APP);Object.freeze(CREDITS);
     <section class="lp-sec alt" id="citar" aria-labelledby="citarTit"><div class="lp-in">
       <h2 class="lp-h2" id="citarTit">Como citar</h2>
       <p class="lp-sub">Se o DCN Farmácia apoiou o trabalho do seu NDE, uma pesquisa ou uma publicação, cite a ferramenta. A citação é a forma de reconhecer e de manter o projeto vivo.</p>
-      <div class="cite-box">BOTTACIN, Wallace Entringer. <strong>DCN Farmácia</strong>: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.</div>
-      <p class="lp-sub" style="margin-top:14px;margin-bottom:0">O repositório traz o arquivo <a href="https://github.com/wallacebottacin/dcn-farmacia/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a>, que o GitHub converte para APA e BibTeX.</p>
+      <div class="cite-box">BOTTACIN, Wallace Entringer. <strong>DCN Farmácia</strong>: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.</div>
+      <p class="lp-sub" style="margin-top:14px;margin-bottom:0">O DOI <a href="https://doi.org/10.5281/zenodo.25452062" rel="noopener">10.5281/zenodo.25452062</a> (Zenodo) sempre aponta para a versão mais recente; cada versão também tem DOI próprio, listado no Zenodo. O repositório traz o arquivo <a href="https://github.com/wallacebottacin/dcn-farmacia/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a>, que o GitHub converte para APA e BibTeX.</p>
     </div></section>
   </main>
   <footer class="lp-foot">
