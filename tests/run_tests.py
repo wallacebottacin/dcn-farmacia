@@ -27,6 +27,7 @@ def check(name, cond, info=''):
 
 def fresh(browser, errors):
     ctx = browser.new_context(viewport={'width': 1366, 'height': 900})
+    ctx.route(re.compile(r'gc\.zgo\.at|goatcounter\.com'), lambda r: r.fulfill(status=200, content_type='text/javascript', body=''))
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
@@ -86,7 +87,8 @@ def main():
             r = pg.request.get(f'http://127.0.0.1:{PORT}/{f}')
             check(f'arquivo publicado: {f}', r.ok)
         ext = pg.evaluate("performance.getEntriesByType('resource').map(r=>r.name).filter(u=>!u.startsWith(location.origin))")
-        check('nenhuma requisição externa', not ext, ext)
+        ext = [u for u in ext if 'gc.zgo.at' not in u and 'goatcounter.com' not in u]
+        check('nenhuma requisição externa além da contagem anônima de uso', not ext, ext)
         ctx.close()
 
         # 2. PPC de exemplo: conformidade esperada
@@ -115,9 +117,10 @@ def main():
         comma = pg.evaluate("parseCsv(toCsv()).map(r=>r.map(c=>/[,\"\\n]/.test(c)?'\"'+c.replaceAll('\"','\"\"')+'\"':c).join(',')).join('\\n')")
         pg.evaluate("t=>importText(t,'x.csv')", comma)
         check('CSV com vírgula (Gestor PPC antigo) é aceito', pg.evaluate(sig) == before)
-        br = pg.evaluate("toCsv().replace(/2026-12-20/g,'20/12/2026')")
+        iso = pg.evaluate('S.course.versionDate')
+        br = pg.evaluate("d=>toCsv().split(d).join(d.split('-').reverse().join('/'))", iso)
         pg.evaluate("t=>importText(t,'x.csv')", br)
-        check('data DD/MM/AAAA reformatada pelo Excel é reconhecida', pg.evaluate('S.course.versionDate') == '2026-12-20')
+        check('data DD/MM/AAAA reformatada pelo Excel é reconhecida', pg.evaluate('S.course.versionDate') == iso)
         check('arquivo do PPC usa ponto e vírgula', pg.evaluate("toCsv().split('\\n')[0].includes(';')"))
         check('PPC modelo traz as disciplinas estratégicas', pg.evaluate("""['Farmacoterapia I','Farmacoterapia II','Farmácia Clínica e Cuidado Farmacêutico','Semiologia e Propedêutica Aplicada à Farmácia Clínica','Saúde Digital','Inteligência Artificial Aplicada às Ciências Farmacêuticas'].every(n=>allCourses().some(c=>c.name===n))"""))
 

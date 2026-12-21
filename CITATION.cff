@@ -6,13 +6,13 @@ authors:
   - family-names: Bottacin
     given-names: Wallace Entringer
     affiliation: "Lab Coral, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco"
-version: 1.1.0
+version: 1.1.1
 doi: 10.5281/zenodo.25452062
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25452062
     description: "DOI do projeto (todas as versões), Zenodo"
-date-released: 2026-12-20
+date-released: 2026-12-21
 license: GPL-3.0-or-later
 url: "https://wallacebottacin.github.io/dcn-farmacia/"
 repository-code: "https://github.com/wallacebottacin/dcn-farmacia"

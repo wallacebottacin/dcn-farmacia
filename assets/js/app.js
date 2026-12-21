@@ -734,11 +734,12 @@ function downloadBlob(text,name,mime){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function downloadProject(){
+  if(window.lcEvento)lcEvento('dcn-exportacao-csv','DCN Farmácia: projeto exportado em CSV');
   downloadBlob('\uFEFF'+toCsv(),`${fileBase()}_${stamp()}.csv`,'text/csv;charset=utf-8');
   toast('Arquivo do PPC (.csv) baixado. Ele abre no Excel e contém todo o trabalho: guarde-o em local seguro.');
 }
 function downloadCsv(){downloadProject();}
-function downloadJson(){downloadBlob(toProjectJson(),`${fileBase()}_${stamp()}.json`,'application/json;charset=utf-8');toast('Cópia em .json baixada.');}
+function downloadJson(){if(window.lcEvento)lcEvento('dcn-exportacao-json','DCN Farmácia: projeto exportado em JSON');downloadBlob(toProjectJson(),`${fileBase()}_${stamp()}.json`,'application/json;charset=utf-8');toast('Cópia em .json baixada.');}
 /* Planilha legível (uma linha por disciplina), com ponto e vírgula e
    BOM UTF-8, que o Excel em português abre corretamente em colunas. */
 function toSheet(){
@@ -755,6 +756,7 @@ function toSheet(){
   return rows.join('\r\n');
 }
 function downloadSheet(){
+  if(window.lcEvento)lcEvento('dcn-exportacao-planilha','DCN Farmácia: planilha de disciplinas exportada');
   downloadBlob('\uFEFF'+toSheet(),`${fileBase()}_disciplinas_${stamp()}.csv`,'text/csv;charset=utf-8');
   toast('Planilha de disciplinas exportada (abre no Excel).');
 }
