@@ -36,7 +36,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir _site
-          cp -r index.html guia privacidade termos 404.html googleb6163ad39634e79b.html sw.js manifest.webmanifest robots.txt sitemap.xml llms.txt llms-full.txt humans.txt bae65fc5bf374a7bb61f4380fa80b2e7.txt .nojekyll assets LICENSE NOTICE.md CITATION.cff _site/
+          cp -r index.html guia privacidade termos matriz-modelo 404.html googleb6163ad39634e79b.html sw.js manifest.webmanifest robots.txt sitemap.xml llms.txt llms-full.txt humans.txt bae65fc5bf374a7bb61f4380fa80b2e7.txt .nojekyll assets LICENSE NOTICE.md CITATION.cff _site/
           # Nova versão do cache offline a cada publicação: usuários recebem a atualização
           # Mesma identificação de versão na página, nos estilos/scripts e no cache offline
           sed -i "s/__BUILD__/${GITHUB_SHA::8}/g" _site/sw.js _site/index.html _site/guia/index.html

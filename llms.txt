@@ -8,6 +8,11 @@ Código-fonte: https://github.com/wallacebottacin/dcn-farmacia
 DOI (Zenodo, todas as versões): https://doi.org/10.5281/zenodo.25452062
 Idioma: português do Brasil.
 
+## Para ler
+
+- [Guia da DCN de Farmácia](https://wallacebottacin.github.io/dcn-farmacia/guia/): a Resolução CNE/CES nº 6/2017 comentada.
+- [Matriz curricular modelo de Farmácia](https://wallacebottacin.github.io/dcn-farmacia/matriz-modelo/): disciplinas, eixos e horas em 10 períodos.
+
 ## O que a ferramenta verifica (com o dispositivo da Resolução)
 
 - Carga horária referencial de 4.000 horas (Art. 7º, § 1º).
@@ -34,7 +39,7 @@ Idioma: português do Brasil.
 
 ## Como citar
 
-BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.1.1. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.2.0. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
 
 ## Links
 
