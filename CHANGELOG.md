@@ -2,6 +2,9 @@
 
 O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [1.2.1] · 2026-12-21
+- Correção: sem internet, a página inicial podia ser trocada pela última página de leitura visitada.
+
 ## [1.2.0] · 2026-12-21
 - Nova página com a matriz curricular modelo, período a período, com horas por eixo, estágio e extensão.
 - Resumo do produto na página inicial, menu inteiro visível no celular e rótulos de botões para leitores de tela.

@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
   if(req.method!=='GET'||new URL(req.url).origin!==location.origin)return;
   /* Páginas: rede primeiro (sempre a versão publicada mais recente), cache se offline */
   if(req.mode==='navigate'){
-    e.respondWith(fetch(req).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put('index.html',cp));return r;}).catch(()=>caches.match('index.html')));
+    e.respondWith(fetch(req).then(r=>{if(r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(req,cp));}return r;}).catch(()=>caches.match(req,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));
     return;
   }
   /* Demais arquivos: cache imediato e atualização em segundo plano */
