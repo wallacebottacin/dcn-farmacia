@@ -1,7 +1,7 @@
 /* Páginas de leitura · geradas por tools/conteudo.py */
 .lt{margin:0;background:#fff;color:#24282c;font:17px/1.7 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 .lt *{box-sizing:border-box}
-.lt a{color:var(--c)}
+.lt a{color:var(--c);padding-block:4px}
 .lt-topo{border-bottom:3px solid var(--c);background:var(--f)}
 .lt-topo div{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .lt-topo a{font-weight:650;text-decoration:none}

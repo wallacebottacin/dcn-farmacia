@@ -2,6 +2,14 @@
 
 O projeto segue o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [1.2.2] · 2026-12-21
+- PPC modelo completo: as 50 competências e as 68 áreas de conhecimento da DCN aparecem em disciplinas obrigatórias (antes, 48 e 66). Entraram a participação em instâncias de políticas de saúde, a avaliação da infraestrutura, a farmacoeconomia e os estabelecimentos de saúde; homeopatia e oncologia deixaram de depender de eletivas. Todas as competências chegam ao nível N3 (Dominar), nas disciplinas da segunda metade do curso.
+- As duas trilhas de exemplo têm 180 h, o mínimo de eletivas do curso (antes, 120 h), com três novas eletivas no banco.
+- As duas pendências do modelo aparecem identificadas como exemplo.
+- Rótulo acessível no campo de abrir arquivo.
+- Dados estruturados com a mesma identidade do autor usada em wallacebottacin.com.br e labcoral.org.
+- Botões e links com pelo menos 24 px de altura no celular.
+
 ## [1.2.1] · 2026-12-21
 - Correção: sem internet, a página inicial podia ser trocada pela última página de leitura visitada.
 

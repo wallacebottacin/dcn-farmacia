@@ -1,4 +1,4 @@
-cff-version: 1.2.1
+cff-version: 1.2.2
 message: "Se você usar o DCN Farmácia, por favor cite-o conforme abaixo."
 title: "DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017)"
 type: software
@@ -6,7 +6,7 @@ authors:
   - family-names: Bottacin
     given-names: Wallace Entringer
     affiliation: "Lab Coral, Departamento de Ciências Farmacêuticas, Universidade Federal de Pernambuco"
-version: 1.2.1
+version: 1.2.2
 doi: 10.5281/zenodo.25452062
 identifiers:
   - type: doi

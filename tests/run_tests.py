@@ -4,8 +4,10 @@ Uso:  python tests/run_tests.py            (usa o Chromium do Playwright)
       CHROME=/caminho/chrome python tests/run_tests.py
 Sai com código 1 se algum teste falhar.
 """
-import http.server, json, os, socketserver, sys, threading, functools, re
+import http.server, json, os, pathlib, socketserver, sys, threading, functools, re
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import comum
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(os.environ.get('PORT', '8799'))
@@ -111,6 +113,15 @@ def main():
         st = pg.evaluate("Object.fromEntries(autoChecks().map(c=>[c.key,c.status]))")
         for k in ['ch_total', 'eixos', 'cf50', 'estagio20', 'estagio_inicio', 'estagio_cenarios', 'ativ_comp', 'metas', 'extensao']:
             check(f'exemplo: {k} conforme', st.get(k) == 'ok', st.get(k))
+        check('PPC modelo: todas as verificações automáticas conformes', all(v == 'ok' for v in st.values()), {k: v for k, v in st.items() if v != 'ok'})
+        so = pg.evaluate("""() => { const o = new Set(), m = new Set(); S.periods.forEach(p => p.courses.forEach(c => { if (c.type !== 'Obrigatória') return; c.competencies.forEach(x => o.add(x)); (c.meio || []).forEach(x => m.add(x)); }));
+          const f = {}; S.electiveBank.forEach(c => (c.meio || []).forEach(x => { if (!m.has(x)) f[x] = 1; })); return [leafCompCodes().filter(x => !o.has(x)), Object.keys(f)]; }""")
+        check('PPC modelo: competências e áreas em disciplinas obrigatórias, sem depender de eletivas', so == [[], []], so)
+        tr = pg.evaluate("S.trails.map(t => t.items.reduce((s, i) => s + findCourse(i.courseId).totalHours, 0))")
+        check('PPC modelo: trilhas com o mínimo de eletivas do curso', tr and all(x >= pg.evaluate('S.course.electiveTargetHours') for x in tr), tr)
+        pend = pg.evaluate("allCourses().flatMap(c => c.pendencias || []).map(p => p.text)")
+        check('PPC modelo: pendências identificadas como exemplo', len(pend) == 2 and all(x.startswith('Exemplo') for x in pend), pend)
+        check('campo de abrir arquivo tem rótulo', bool(pg.get_attribute('#hiddenFilePick', 'aria-label')))
         for tab in ['ppc', 'dash', 'graph', 'trails', 'pend', 'report', 'guide']:
             pg.click(f'.tab[data-tab="{tab}"]'); pg.wait_for_timeout(120)
             check(f'aba {tab} visível', pg.is_visible({'ppc':'#ppcView','dash':'#dashView','graph':'#graphView','trails':'#trailsView','pend':'#pendView','report':'#reportView','guide':'#guideView'}[tab]))
@@ -197,6 +208,8 @@ def main():
         pg.evaluate('showStart()'); pg.set_viewport_size({'width': 375, 'height': 800}); pg.wait_for_timeout(100)
         check('página inicial sem rolagem horizontal no celular', pg.evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'))
         ctx.close()
+        comum.identidade(pathlib.Path(__file__).resolve().parent.parent, check)
+        comum.toque(b, f'http://127.0.0.1:{PORT}/', ['', 'guia/', 'matriz-modelo/', 'privacidade/', 'termos/'], check)
         b.close()
 
     srv.shutdown()
