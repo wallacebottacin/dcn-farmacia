@@ -6,7 +6,7 @@
 
 [![Testar e publicar](https://github.com/wallacebottacin/dcn-farmacia/actions/workflows/pages.yml/badge.svg)](https://github.com/wallacebottacin/dcn-farmacia/actions/workflows/pages.yml)
 ![Licença GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-1.2.2-0b2e38)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.2.3-0b2e38)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25452062.svg)](https://doi.org/10.5281/zenodo.25452062)
 
 O DCN Farmácia ajuda o Núcleo Docente Estruturante (NDE) a montar a matriz curricular e mostra, enquanto o trabalho avança, se o curso cumpre a Resolução. Cada verificação cita o artigo que a fundamenta.
@@ -44,7 +44,7 @@ Para usar sem internet ou em um servidor próprio, baixe este repositório e abr
 
 ## Como citar
 
-> BOTTACIN, Wallace Entringer. **DCN Farmácia**: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.2.2. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+> BOTTACIN, Wallace Entringer. **DCN Farmácia**: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.2.3. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
 
 O arquivo [`CITATION.cff`](CITATION.cff) permite gerar a citação em APA e BibTeX pelo botão "Cite this repository" do GitHub.
 

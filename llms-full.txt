@@ -39,7 +39,7 @@ Idioma: português do Brasil.
 
 ## Como citar
 
-BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.2.2. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.2.3. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
 
 # Guia das Diretrizes Curriculares Nacionais do curso de Farmácia (Resolução CNE/CES nº 6/2017)
 
@@ -130,4 +130,4 @@ BRASIL. Conselho Nacional de Educação. Câmara de Educação Superior. Resolu�
 
 BRASIL. Conselho Nacional de Educação. Câmara de Educação Superior. Resolução nº 7, de 18 de dezembro de 2018. Estabelece as Diretrizes para a Extensão na Educação Superior Brasileira. Diário Oficial da União, Brasília, DF, 19 dez. 2018.
 
-BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.2.2. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.
+BOTTACIN, Wallace Entringer. DCN Farmácia: ferramenta para adequação do Projeto Pedagógico do Curso de Farmácia às Diretrizes Curriculares Nacionais (Resolução CNE/CES nº 6/2017). Versão 1.2.3. Recife: Lab Coral, Universidade Federal de Pernambuco, 2026. Software. DOI: 10.5281/zenodo.25452062. Disponível em: https://wallacebottacin.github.io/dcn-farmacia/.

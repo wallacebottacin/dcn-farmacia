@@ -14,6 +14,8 @@ def identidade(raiz, check):
     velho = 'labcoral.org/' + '#wallace'
     arqs = [a for a in raiz.rglob('*.html') if not {'legado', 'node_modules', '_site', 'android'} & set(a.relative_to(raiz).parts)]
     ruins = [str(a.relative_to(raiz)) for a in arqs if velho in a.read_text(encoding='utf-8')]
+    sem = [str(a.relative_to(raiz)) for a in arqs if 'class="rp"' in a.read_text(encoding='utf-8') and '<a href="https://wallacebottacin.github.io/">Portfólio de programas</a>' not in a.read_text(encoding='utf-8')]
+    check('rodapé com link para o portfólio de programas', not sem, ', '.join(sem))
     check('dados estruturados sem o @id antigo do autor', not ruins, ', '.join(ruins))
     g = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', (raiz / 'index.html').read_text(encoding='utf-8'), re.S).group(1))['@graph']
     p = [n for n in g if n.get('@type') == 'Person' and 'Wallace' in n.get('name', '')]
